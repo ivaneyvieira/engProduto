@@ -41,6 +41,7 @@ class ProdutoSaldo(
 
 data class FiltroProdutoSaldo(
     val loja: Int,
+    val temLoja: Boolean = true,
     val pesquisa: String,
     val produto: String,
     val fornecedor: Int,

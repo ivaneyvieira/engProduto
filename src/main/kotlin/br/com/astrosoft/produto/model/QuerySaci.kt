@@ -1288,6 +1288,7 @@ class QuerySaci : QueryDB(database) {
     val sql = "/sqlSaci/findProdutosSaldo.sql"
     return query(sql, ProdutoSaldo::class) {
       this.addOptionalParameter("loja", filtro.loja)
+      this.addOptionalParameter("temLoja", filtro.temLoja.let { if(it) "S" else "N" })
       this.addOptionalParameter("pesquisa", filtro.pesquisa)
       this.addOptionalParameter("produto", filtro.produto)
       this.addOptionalParameter("fornecedor", filtro.fornecedor)

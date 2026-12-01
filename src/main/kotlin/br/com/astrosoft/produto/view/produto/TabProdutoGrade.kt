@@ -9,7 +9,6 @@ import br.com.astrosoft.produto.view.recebimento.FormValidade
 import br.com.astrosoft.produto.viewmodel.produto.ITabProdutoGrade
 import br.com.astrosoft.produto.viewmodel.produto.TabProdutoGradeViewModel
 import com.github.mvysny.karibudsl.v10.*
-import com.vaadin.flow.component.checkbox.Checkbox
 import com.vaadin.flow.component.grid.Grid
 import com.vaadin.flow.component.icon.VaadinIcon
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout
@@ -21,7 +20,6 @@ import com.vaadin.flow.data.value.ValueChangeMode
 
 class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<ProdutoSaldo>(ProdutoSaldo::class),
     ITabProdutoGrade {
-  private lateinit var cmbLoja: Select<Loja>
   private lateinit var edtPesquisa: TextField
   private lateinit var edtProduto: TextField
   private lateinit var edtFornecedor: IntegerField
@@ -32,20 +30,9 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   private lateinit var cmbCartacer: Select<ECaracter>
   private lateinit var cmbConsumo: Select<EConsumo>
   private lateinit var cmbLetraDup: Select<ELetraDup>
-  private lateinit var chkGrade: Checkbox
   private lateinit var cmdEstoque: Select<EEstoque>
   private lateinit var cmbTipoSaldo: Select<ETipoSaldo>
   private lateinit var edtSaldo: IntegerField
-  
-  fun init() {
-    val listaLojas = viewModel.findAllLojas() + Loja.lojaZero
-    cmbLoja.setItems(listaLojas.sortedBy { it.no })
-    val user = AppConfig.userLogin() as? UserSaci
-    cmbLoja.isReadOnly = user?.lojaProduto != 0
-    val loja = user?.lojaProduto ?: 1
-    val lojaEscolhida = if (loja == 0) 1 else loja
-    cmbLoja.value = viewModel.findLoja(lojaEscolhida)
-  }
   
   override fun HorizontalLayout.toolBarConfig() {
     verticalLayout {
@@ -55,18 +42,6 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       horizontalLayout {
         this.isPadding = false
         this.isMargin = false
-        cmbLoja = select("Loja") {
-          this.setItemLabelGenerator { item ->
-            item.descricao
-          }
-          
-          addValueChangeListener {
-            if (it.isFromClient) {
-              viewModel.updateView()
-            }
-          }
-        }
-        init()
         edtPesquisa = textField("Pesquisa") {
           this.width = "200px"
           this.isClearButtonVisible = true
@@ -157,12 +132,6 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
             viewModel.updateView()
           }
         }
-        chkGrade = checkBox("Grade") {
-          this.value = true
-          addValueChangeListener {
-            viewModel.updateView()
-          }
-        }
         cmbTipoSaldo = select("Tipo Saldo") {
           this.setItems(ETipoSaldo.entries)
           this.setItemLabelGenerator { item ->
@@ -242,7 +211,8 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   
   override fun filtro(): FiltroProdutoSaldo {
     return FiltroProdutoSaldo(
-      loja = cmbLoja.value?.no ?: 0,
+      loja =  0,
+      temLoja = false,
       pesquisa = edtPesquisa.value ?: "",
       produto = edtProduto.value ?: "",
       fornecedor = edtFornecedor.value ?: 0,
@@ -252,7 +222,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       cl = edtCl.value ?: 0,
       caracter = cmbCartacer.value ?: ECaracter.TODOS,
       letraDup = cmbLetraDup.value ?: ELetraDup.TODOS,
-      grade = chkGrade.value,
+      grade = true,
       tipoSaldo = cmbTipoSaldo.value ?: ETipoSaldo.TOTAL,
       estoque = cmdEstoque.value ?: EEstoque.TODOS,
       saldo = edtSaldo.value ?: 0,

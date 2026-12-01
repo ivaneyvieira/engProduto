@@ -109,7 +109,7 @@ CREATE TEMPORARY TABLE T_STK
   PRIMARY KEY (loja, prdno, gradeProduto),
   INDEX (qttyTotal)
 )
-SELECT S.storeno                                                AS loja,
+SELECT IF(:temLoja = 'S', S.storeno, 0)                         AS loja,
        S.prdno                                                  AS prdno,
        IF(:grade = 'S', S.grade, '')                            AS gradeProduto,
        ROUND(SUM(S.qtty_varejo / 1000))                         AS qttyVarejo,
