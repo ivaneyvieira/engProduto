@@ -14,6 +14,7 @@ import com.vaadin.flow.component.grid.Grid
 class TabProdutoUsr(viewModel: TabProdutoUsrViewModel) : TabPanelUser(viewModel), ITabProdutoUsr {
   override fun Grid<UserSaci>.configGrid() {
     columnGrid(UserSaci::produtoList, "Produto")
+    columnGrid(UserSaci::produtoGrade, "Grade")
     columnGrid(UserSaci::ajusteEst, "Produto")
     columnGrid(UserSaci::produtoAtacado, "Atacado")
     columnGrid(UserSaci::produtoSaldoEstoque, "Saldo Estoque")
@@ -29,6 +30,9 @@ class TabProdutoUsr(viewModel: TabProdutoUsrViewModel) : TabPanelUser(viewModel)
       verticalBlock("Menus") {
         checkBox("Produto") {
           binder.bind(this, UserSaci::produtoList.name)
+        }
+        checkBox("Grade") {
+          binder.bind(this, UserSaci::produtoGrade.name)
         }
         checkBox("Ajuste Est") {
           binder.bind(this, UserSaci::ajusteEst.name)

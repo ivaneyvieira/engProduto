@@ -8,7 +8,7 @@ import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaProdutoSaldo
 import br.com.astrosoft.produto.model.printText.PrintProdutos
 
-class TabProdutoListViewModel(val viewModel: ProdutoViewModel) {
+class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
   fun findLoja(storeno: Int): Loja? {
     val lojas = Loja.allLojas()
     return lojas.firstOrNull { it.no == storeno }
@@ -70,10 +70,10 @@ class TabProdutoListViewModel(val viewModel: ProdutoViewModel) {
   }
   
   val subView
-    get() = viewModel.view.tabProdutoList
+    get() = viewModel.view.tabProdutoGrade
 }
 
-interface ITabProdutoList : ITabView {
+interface ITabProdutoGrade : ITabView {
   fun filtro(): FiltroProdutoSaldo
   fun updateProdutos(produtos: List<ProdutoSaldo>)
   fun produtosSelecionados(): List<ProdutoSaldo>

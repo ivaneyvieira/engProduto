@@ -6,8 +6,8 @@ import br.com.astrosoft.framework.view.vaadin.buttonPlanilha
 import br.com.astrosoft.framework.view.vaadin.helper.*
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.view.recebimento.FormValidade
-import br.com.astrosoft.produto.viewmodel.produto.ITabProdutoList
-import br.com.astrosoft.produto.viewmodel.produto.TabProdutoListViewModel
+import br.com.astrosoft.produto.viewmodel.produto.ITabProdutoGrade
+import br.com.astrosoft.produto.viewmodel.produto.TabProdutoGradeViewModel
 import com.github.mvysny.karibudsl.v10.*
 import com.vaadin.flow.component.checkbox.Checkbox
 import com.vaadin.flow.component.grid.Grid
@@ -19,8 +19,8 @@ import com.vaadin.flow.component.textfield.TextField
 import com.vaadin.flow.component.textfield.TextFieldVariant
 import com.vaadin.flow.data.value.ValueChangeMode
 
-class TabProdutoGrade(val viewModel: TabProdutoListViewModel) : TabPanelGrid<ProdutoSaldo>(ProdutoSaldo::class),
-    ITabProdutoList {
+class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<ProdutoSaldo>(ProdutoSaldo::class),
+    ITabProdutoGrade {
   private lateinit var cmbLoja: Select<Loja>
   private lateinit var edtPesquisa: TextField
   private lateinit var edtProduto: TextField
@@ -278,11 +278,11 @@ class TabProdutoGrade(val viewModel: TabProdutoListViewModel) : TabPanelGrid<Pro
   
   override fun isAuthorized(): Boolean {
     val username = AppConfig.userLogin() as? UserSaci
-    return username?.produtoList == true
+    return username?.produtoGrade == true
   }
   
   override val label: String
-    get() = "Produto"
+    get() = "Grade"
   
   override fun updateComponent() {
     viewModel.updateView()

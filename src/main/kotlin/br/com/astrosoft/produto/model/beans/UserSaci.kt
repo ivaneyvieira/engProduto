@@ -1,9 +1,9 @@
 package br.com.astrosoft.produto.model.beans
 
 import br.com.astrosoft.framework.model.IUser
-import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.util.localDate
 import br.com.astrosoft.framework.util.toSaciDate
+import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.produto.model.saci
 import java.time.LocalDate
 import kotlin.math.pow
@@ -227,6 +227,7 @@ class UserSaci : IUser {
   var devFor2NotaColetaPendente by DelegateAuthorized4(188)
   var reposicaoEdt by DelegateAuthorized4(189)
   var tabEntFut by DelegateAuthorized4(190)
+  var produtoGrade by DelegateAuthorized4(191)
   
   //Locais
   private var localEstoque: String?
@@ -572,7 +573,7 @@ class UserSaci : IUser {
     }
   
   var produto
-    get() = produtoList || produtoCadastro || produtoSped || produtoEstoqueGiro || produtoInventario || produtoEditor || produtoInventarioAgrupado || produtoEstoqueValidadeLoja || produtoEstoque || produtoSaldoEstoque || produtoAtacado || ajusteEst || admin
+    get() = produtoList || produtoCadastro || produtoSped || produtoEstoqueGiro || produtoInventario || produtoEditor || produtoInventarioAgrupado || produtoEstoqueValidadeLoja || produtoEstoque || produtoSaldoEstoque || produtoAtacado || ajusteEst || produtoGrade || admin
     set(value) {
       produtoList = value
       produtoEstoqueGiro = value
@@ -582,6 +583,7 @@ class UserSaci : IUser {
       produtoEstoqueValidadeLoja = value
       produtoEstoque = value
       produtoSaldoEstoque = value
+      produtoGrade = value
       ajusteEst = true
     }
   var nfd

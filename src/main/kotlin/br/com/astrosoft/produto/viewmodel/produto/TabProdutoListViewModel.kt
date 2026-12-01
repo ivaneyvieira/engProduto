@@ -22,7 +22,6 @@ class TabProdutoListViewModel(val viewModel: ProdutoViewModel) {
     subView.execThread {
       val filtro = subView.filtro()
       val produtos = ProdutoSaldo.findProdutoSaldo(filtro)
-      
       subView.updateProdutos(produtos)
     }
   }

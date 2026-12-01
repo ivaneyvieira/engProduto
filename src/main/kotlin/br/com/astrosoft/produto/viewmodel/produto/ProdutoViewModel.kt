@@ -5,6 +5,7 @@ import br.com.astrosoft.framework.viewmodel.ViewModel
 
 class ProdutoViewModel(view: IProdutoView) : ViewModel<IProdutoView>(view) {
   val tabProdutoListViewModel = TabProdutoListViewModel(this)
+  val tabProdutoGradeViewModel = TabProdutoGradeViewModel(this)
   val tabAjusteEstViewModel = TabAjusteEstViewModel(this)
   val tabAtacadoViewModel = TabAtacadoViewModel(this)
   val tabSaldoEstoqueViewModel = TabSaldoEstoqueViewModel(this)
@@ -21,6 +22,7 @@ class ProdutoViewModel(view: IProdutoView) : ViewModel<IProdutoView>(view) {
   
   override fun listTab() = listOf(
     view.tabProdutoList,
+    view.tabProdutoGrade,
     view.tabAjusteEst,
     view.tabAtacado,
     view.tabSaldoEstoque,
@@ -38,6 +40,7 @@ class ProdutoViewModel(view: IProdutoView) : ViewModel<IProdutoView>(view) {
 
 interface IProdutoView : IView {
   val tabProdutoList: ITabProdutoList
+  val tabProdutoGrade: ITabProdutoGrade
   val tabAjusteEst: ITabAjusteEst
   val tabAtacado: ITabAtacado
   val tabSaldoEstoque: ITabSaldoEstoque
