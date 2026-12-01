@@ -69,8 +69,7 @@ FROM
     INNER JOIN T_PRD AS P
                USING (prdno)
 WHERE ym IN (@MES_ATUAL, @NES_ANTERIOR)
-  AND S.storeno IN (2, 3, 4, 5, 8)
-  AND (S.storeno = :loja OR :loja = 0)
+  AND (S.storeno = :loja)
 GROUP BY prdno, grade;
 
 DROP TEMPORARY TABLE IF EXISTS T_LOC_NERUS;
@@ -83,8 +82,7 @@ FROM
   sqldados.prdloc
     INNER JOIN T_PRD AS P
                USING (prdno)
-WHERE storeno IN (2, 3, 4, 5, 8)
-  AND (storeno = :loja OR :loja = 0)
+WHERE (storeno = :loja)
   AND (prdno = :prdno OR :prdno = '')
 GROUP BY prdno, grade;
 
@@ -114,8 +112,7 @@ FROM
   sqldados.prdAdicional
     INNER JOIN T_PRD AS P
                USING (prdno)
-WHERE (storeno IN (2, 3, 4, 5, 8))
-  AND (storeno = IF(:loja = 0, 4, :loja))
+WHERE (storeno = :loja)
   AND (prdno = :prdno OR :prdno = '')
 GROUP BY prdno, grade;
 
@@ -251,7 +248,7 @@ FROM
                ON PC.storeno = 10 AND PC.prdno = E.prdno
     LEFT JOIN  T_ACERTO                      AS AC
                ON E.storeno = AC.numloja AND E.prdno = AC.prdno AND E.grade = AC.grade
-WHERE (E.storeno = :loja OR :loja = 0)
+WHERE (E.storeno = :loja)
   AND (PD.mfno = @FORNECEDOR_NUMERO OR @FORNECEDOR_NUMERO = 0)
   AND (V.name LIKE CONCAT('%', @FORNECEDOR_NOME, '%') OR @FORNECEDOR_NOME = '')
 GROUP BY E.prdno, E.grade;

@@ -2,6 +2,7 @@ package br.com.astrosoft.framework.model
 
 import br.com.astrosoft.framework.model.exceptions.EModelFail
 import br.com.astrosoft.framework.util.SystemUtils.readFile
+import br.com.astrosoft.framework.util.format
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -12,6 +13,7 @@ import org.sql2o.Query
 import org.sql2o.Sql2o
 import java.time.LocalDate
 import kotlin.reflect.KClass
+import kotlin.time.measureTime
 
 typealias QueryHandler = Query.() -> Unit
 
@@ -74,8 +76,8 @@ open class QueryDB(database: DatabaseConfig) {
       }
     }
   
-  protected fun <T : Any> query(file: String, classes: KClass<T>, sqlLazy: SqlLazy = SqlLazy(),
-                                lambda: QueryHandler = {}): List<T> {
+  protected fun <T : Any> query(
+      file: String, classes: KClass<T>, sqlLazy: SqlLazy = SqlLazy(), lambda: QueryHandler = {}): List<T> {
     val statements = toStratments(file)
     if (statements.isEmpty()) return emptyList()
     val lastIndex = statements.lastIndex
@@ -88,8 +90,8 @@ open class QueryDB(database: DatabaseConfig) {
     }
   }
   
-  protected fun <R : Any> querySerivce(file: String, complemento: String?, lambda: QueryHandler = {},
-                                       result: (Query) -> R): R {
+  protected fun <R : Any> querySerivce(
+      file: String, complemento: String?, lambda: QueryHandler = {}, result: (Query) -> R): R {
     val statements = toStratments(file, complemento)
     val lastIndex = statements.lastIndex
     val query = statements[lastIndex]
@@ -114,8 +116,8 @@ open class QueryDB(database: DatabaseConfig) {
     return query
   }
   
-  private fun <T : Any> querySQL(con: Connection, sql: String?, classes: KClass<T>,
-                                 lambda: QueryHandler = {}): List<T> {
+  private fun <T : Any> querySQL(
+      con: Connection, sql: String?, classes: KClass<T>, lambda: QueryHandler = {}): List<T> {
     try {
       val query = con.createQueryConfig(sql)
       query.lambda()
@@ -147,15 +149,48 @@ open class QueryDB(database: DatabaseConfig) {
     return sqlComplemento.split(";").filter { it.isNotBlank() || it.isNotEmpty() }
   }
   
+  private fun addLog(appName: String, tipo: String, sqlStatements: String, tempo: Double) {
+    try {
+      val sql = "/sqlSaci/logInsert.sql"
+      script(sql) {
+        addOptionalParameter("appName", appName)
+        addOptionalParameter("tipo", tipo)
+        addOptionalParameter("sqlStatements", sqlStatements)
+        addOptionalParameter("tempo", tempo)
+      }
+    } catch (e: Throwable) {
+      e.printStackTrace()
+    }
+  }
+  
   private fun scriptSQL(con: Connection, stratments: List<String>, lambda: QueryHandler = {}) {
     try {
-      stratments.forEach { sql ->
-        val query = con.createQueryConfig(sql)
-        query.lambda()
-        query.executeUpdate().key
-        println(sql)
+      val stratmentsParam = StringBuilder()
+      
+      val tempoExecucao = measureTime {
+        stratments.forEach { sql ->
+          val query = con.createQueryConfig(sql)
+          query.parametros.clear()
+          query.lambda()
+          query.executeUpdate()
+          var sqlParam = sql
+          query.parametros.forEach { (name, value) ->
+            val param = ":$name"
+            if(sqlParam.contains(param)) {
+              sqlParam = sqlParam.replace(param, value)
+            }
+          }
+          stratmentsParam.append(sqlParam).append(";")
+          println(sqlParam)
+        }
+      }
+      if (tempoExecucao.inWholeSeconds > TEMPO_LOG) {
+        val tempo = tempoExecucao.inWholeMilliseconds * 1.00 / 1000.00
+        val sql = stratmentsParam.toString()
+        addLog(appName = "engEstoque", tipo = "SQL", sqlStatements = sql, tempo = tempo)
       }
     } catch (e: Exception) {
+      e.printStackTrace()
       failDB(e.message)
     }
   }
@@ -174,23 +209,32 @@ open class QueryDB(database: DatabaseConfig) {
     }
   }
   
+  val mapNames = mutableMapOf<String, MutableMap<String, String>>()
+  
+  val Query.parametros: MutableMap<String, String>
+    get() = mapNames.getOrPut(this.name) { mutableMapOf() }
+  
   fun Query.addOptionalParameter(name: String, value: Any?): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "'$value'"
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: String): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "'$value'"
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: LocalDate): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "'${value.format("yyyy-MM-dd")}'"
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: ByteArray): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "BYTEARRAY"
     return this
   }
   
@@ -202,27 +246,32 @@ open class QueryDB(database: DatabaseConfig) {
   @JvmName("addOptionalParameterString")
   fun Query.addOptionalParameter(name: String, value: List<String>): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = value.joinToString(",")
     return this
   }
   
   @JvmName("addOptionalParameterInt")
   fun Query.addOptionalParameter(name: String, value: List<Int>): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = value.joinToString(",")
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: Long): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "$value"
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: Boolean): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = value.let{ if(value) "1" else "0"}
     return this
   }
   
   fun Query.addOptionalParameter(name: String, value: Double): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
+    this.parametros[name] = "$value"
     return this
   }
   
@@ -241,3 +290,5 @@ data class DatabaseConfig(val url: String, val user: String, val password: Strin
 fun failDB(message: String?): Nothing {
   throw EModelFail(message)
 }
+
+private const val TEMPO_LOG = 5
