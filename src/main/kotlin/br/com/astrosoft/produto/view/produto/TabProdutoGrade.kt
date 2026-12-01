@@ -9,6 +9,7 @@ import br.com.astrosoft.produto.view.recebimento.FormValidade
 import br.com.astrosoft.produto.viewmodel.produto.ITabProdutoGrade
 import br.com.astrosoft.produto.viewmodel.produto.TabProdutoGradeViewModel
 import com.github.mvysny.karibudsl.v10.*
+import com.vaadin.flow.component.checkbox.Checkbox
 import com.vaadin.flow.component.grid.Grid
 import com.vaadin.flow.component.icon.VaadinIcon
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout
@@ -33,6 +34,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   private lateinit var cmdEstoque: Select<EEstoque>
   private lateinit var cmbTipoSaldo: Select<ETipoSaldo>
   private lateinit var edtSaldo: IntegerField
+  private lateinit var chkGrade: Checkbox
   
   override fun HorizontalLayout.toolBarConfig() {
     verticalLayout {
@@ -132,6 +134,12 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
             viewModel.updateView()
           }
         }
+        chkGrade = checkBox("Grade") {
+          this.value = true
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
         cmbTipoSaldo = select("Tipo Saldo") {
           this.setItems(ETipoSaldo.entries)
           this.setItemLabelGenerator { item ->
@@ -196,7 +204,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
     columnGrid(ProdutoSaldo::qttyVarejo, header = "Varejo")
     columnGrid(ProdutoSaldo::qttyAtacado, header = "Atacado")
     columnGrid(ProdutoSaldo::qttyTotal, header = "Total")
-    columnGrid(ProdutoSaldo::estoqueLojas, header = "Est Lojas")
+    //columnGrid(ProdutoSaldo::estoqueLojas, header = "Est Lojas")
     columnGrid(ProdutoSaldo::tributacao, header = "CST")
     columnGrid(ProdutoSaldo::rotulo, header = "Rotulo")
     columnGrid(ProdutoSaldo::ncm, header = "NCM")
@@ -222,12 +230,13 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       cl = edtCl.value ?: 0,
       caracter = cmbCartacer.value ?: ECaracter.TODOS,
       letraDup = cmbLetraDup.value ?: ELetraDup.TODOS,
-      grade = true,
+      grade = chkGrade.value ?: true,
       tipoSaldo = cmbTipoSaldo.value ?: ETipoSaldo.TOTAL,
       estoque = cmdEstoque.value ?: EEstoque.TODOS,
       saldo = edtSaldo.value ?: 0,
       consumo = cmbConsumo.value ?: EConsumo.TODOS,
-      update = true
+      update = true,
+      comGrade = true
     )
   }
   

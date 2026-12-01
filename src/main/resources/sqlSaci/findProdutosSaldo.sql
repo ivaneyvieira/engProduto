@@ -119,6 +119,7 @@ SELECT IF(:temLoja = 'S', S.storeno, 0)                         AS loja,
 FROM sqldados.stk AS S
 WHERE (S.storeno = :loja OR :loja = 0)
   AND :update = TRUE
+  AND (:comGrade != 'S' OR grade != '')
 GROUP BY loja, prdno, gradeProduto;
 
 
