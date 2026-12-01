@@ -69,6 +69,22 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
     }
   }
   
+  fun ativaGrade() {
+    subView.produtosSelecionados().forEach {prd ->
+      prd.gradeInativa = false
+      prd.salva()
+    }
+    updateView()
+  }
+  
+  fun inativaGrade() {
+    subView.produtosSelecionados().forEach {prd ->
+      prd.gradeInativa = true
+      prd.salva()
+    }
+    updateView()
+  }
+  
   val subView
     get() = viewModel.view.tabProdutoGrade
 }

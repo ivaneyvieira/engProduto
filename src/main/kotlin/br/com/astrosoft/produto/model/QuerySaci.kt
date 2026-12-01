@@ -3891,6 +3891,15 @@ class QuerySaci : QueryDB(database) {
     }
   }
   
+  fun updateProdutoSaldo(saldo: ProdutoSaldo) {
+    val sql = "/sqlSaci/updateProdutoSaldo.sql"
+    script(sql) {
+      addOptionalParameter("prdno", saldo.prdno)
+      addOptionalParameter("grade", saldo.gradeProduto)
+      addOptionalParameter("gradeInativa", saldo.gradeInativa)
+    }
+  }
+  
   companion object {
     private val db = DB("saci")
     

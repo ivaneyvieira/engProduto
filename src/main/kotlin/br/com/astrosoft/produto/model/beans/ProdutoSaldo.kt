@@ -28,9 +28,18 @@ class ProdutoSaldo(
     var cl: Int?,
     var localizacao: String?,
     var prdnoRel: String?,
-    var codigoRel: Int?) {
+    var codigoRel: Int?,
+    var gradeInativa: Boolean?,
+) {
   val codigoStr
     get() = this.codigo?.toString() ?: ""
+  
+  val gradeAtiva
+    get() = (gradeInativa == false)
+  
+  fun salva() {
+    saci.updateProdutoSaldo(this)
+  }
   
   companion object {
     fun findProdutoSaldo(filtro: FiltroProdutoSaldo): List<ProdutoSaldo> {

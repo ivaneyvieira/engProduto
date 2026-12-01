@@ -27,6 +27,20 @@ SELECT prdno AS prdnoRel, prdno_rel AS prdno, 'S' AS temRelacionado
 FROM sqldados.prdrel
 GROUP BY prdno_rel;
 
+DROP TEMPORARY TABLE IF EXISTS T_GRADE;
+CREATE TEMPORARY TABLE T_GRADE
+(
+  PRIMARY KEY (prdno, grade)
+)
+SELECT P.no AS prdno, gradeno, val AS grade, V.bits & POW(2, 0) AS inativo
+FROM
+  sqldados.grdval             AS V
+    INNER JOIN sqldados.grade AS G
+               ON G.no = V.gradeno
+    INNER JOIN sqldados.prd   AS P
+               ON G.no = TRIM(MID(P.grade_l, 1, 10)) * 1
+GROUP BY P.no, V.val;
+
 
 DROP TEMPORARY TABLE IF EXISTS T_PRD;
 CREATE TEMPORARY TABLE T_PRD
@@ -94,11 +108,14 @@ SELECT prdno                                            AS prdno,
        SUM(qtty_varejo + qtty_atacado) / 1000           AS estoqueLojas,
        SUM(qtty_varejo) / 1000                          AS estoqueLojasVarejo,
        SUM(qtty_atacado) / 1000                         AS estoqueLojasAtacado,
-       SUM((qtty_atacado / 1000) * (cm_varejo / 10000)) AS custoLojasAtacado
+       SUM((qtty_atacado / 1000) * (cm_varejo / 10000)) AS custoLojasAtacado,
+       SUM(IFNULL(G.inativo, 0) != 0) != 0              AS gradeInativa
 FROM
   sqldados.stk
     INNER JOIN T_PRD
                USING (prdno)
+    LEFT JOIN  T_GRADE AS G
+               USING (prdno, grade)
 WHERE storeno IN (2, 3, 4, 5, 8)
   AND :update = TRUE
 GROUP BY prdno, gradeProduto;
@@ -198,7 +215,8 @@ SELECT loja,
        cl,
        localizacao,
        prdnoRel,
-       codigoRel
+       codigoRel,
+       gradeInativa
 FROM
   T_PRDSTK              AS S
     LEFT JOIN T_STKLOJA AS L

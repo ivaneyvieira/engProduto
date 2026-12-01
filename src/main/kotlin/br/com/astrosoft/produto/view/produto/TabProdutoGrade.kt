@@ -101,6 +101,22 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
             viewModel.updateView()
           }
         }
+        button("Ativa Grade"){
+          this.icon = VaadinIcon.PLUS.create()
+          addClickListener {
+            if(chkGrade.value == true) {
+              viewModel.ativaGrade()
+            }
+          }
+        }
+        button("Inativa Grade"){
+          this.icon = VaadinIcon.MINUS.create()
+          addClickListener {
+            if(chkGrade.value == true) {
+              viewModel.inativaGrade()
+            }
+          }
+        }
       }
       horizontalLayout {
         cmbCartacer = select("Caracter") {
@@ -196,10 +212,11 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
     this.addClassName("styling")
     selectionMode = Grid.SelectionMode.MULTI
     this.addColumnSeq("Seq", width = "50px")
-    columnGrid(ProdutoSaldo::loja, header = "Loja")
+    //columnGrid(ProdutoSaldo::loja, header = "Loja")
     columnGrid(ProdutoSaldo::codigo, header = "Código").right()
     columnGrid(ProdutoSaldo::descricao, header = "Descrição").expand()
     columnGrid(ProdutoSaldo::gradeProduto, header = "Grade")
+    columnGrid(ProdutoSaldo::gradeAtiva, header = "Grade Ativa")
     columnGrid(ProdutoSaldo::unidade, header = "Un")
     columnGrid(ProdutoSaldo::qttyVarejo, header = "Varejo")
     columnGrid(ProdutoSaldo::qttyAtacado, header = "Atacado")
