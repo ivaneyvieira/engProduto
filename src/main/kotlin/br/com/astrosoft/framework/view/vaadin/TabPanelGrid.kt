@@ -2,7 +2,6 @@ package br.com.astrosoft.framework.view.vaadin
 
 import br.com.astrosoft.framework.model.printText.IPrinter
 import br.com.astrosoft.framework.view.vaadin.helper.ITabPanel
-import br.com.astrosoft.framework.view.vaadin.helper.UIThread
 import br.com.astrosoft.framework.view.vaadin.helper.list
 import br.com.astrosoft.framework.viewmodel.IViewUI
 import br.com.astrosoft.produto.model.beans.Rota
@@ -51,9 +50,9 @@ abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
         posicao = progressIndeterminate.value
         val resto = 1.0 - posicao
         ui.access {
-          progressIndeterminate.value = posicao + resto / 20
+          progressIndeterminate.value = posicao + resto / 100
         }
-        delay(Duration.ofMillis(150))
+        delay(Duration.ofMillis(30))
       }
       ui.access {
         progressIndeterminate.isIndeterminate = true
@@ -111,10 +110,6 @@ abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
   }
   
   open fun printerUser(): List<String> = emptyList()
-  
-  override fun execThread(block: () -> Unit) {
-    UIThread(UI.getCurrent(), block).start()
-  }
   
   override fun viewUI(): IViewUI {
     return VaadinViewUI()

@@ -19,12 +19,10 @@ class TabAjusteEstViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
-      val filtro = subView.filtro()
-      val produtos = AjusteEst.findAjusteEst(filtro)
-      
-      subView.updateProdutos(produtos)
-    }
+    val filtro = subView.filtro()
+    val produtos = AjusteEst.findAjusteEst(filtro)
+    
+    subView.updateProdutos(produtos)
   }
   
   fun geraPlanilha(produtos: List<AjusteEst>): ByteArray {

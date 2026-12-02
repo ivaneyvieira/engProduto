@@ -18,12 +18,10 @@ class TabSaldoEstoqueViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
-      val filtro = subView.filtro()
-      val produtos = ProdutoSaldoEstoque.findProdutoSaldoEstoque(filtro)
-      
-      subView.updateProdutos(produtos)
-    }
+    val filtro = subView.filtro()
+    val produtos = ProdutoSaldoEstoque.findProdutoSaldoEstoque(filtro)
+    
+    subView.updateProdutos(produtos)
   }
   
   fun geraPlanilha(produtos: List<ProdutoSaldoEstoque>): ByteArray {

@@ -11,37 +11,31 @@ import java.time.LocalDate
 class TabProdutoInventarioAgrupadoViewModel(val viewModel: ProdutoViewModel) {
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
-      val filtro = subView.filtro()
-      val produtos = ProdutoInventario.findAgrupado(filtro)
-      subView.updateProdutos(produtos)
-    }
+    val filtro = subView.filtro()
+    val produtos = ProdutoInventario.findAgrupado(filtro)
+    subView.updateProdutos(produtos)
   }
   
   fun salvaInventario(bean: ProdutoInventario?) {
-    subView.execThread {
-      bean?.update()
-      updateView()
-    }
+    bean?.update()
+    updateView()
   }
   
   fun adicionarLinha() = viewModel.exec {
-    subView.execThread {
-      val selecionado = subView.produtosSelecionados()
-      val produto = selecionado.firstOrNull() ?: fail("Nenhum produto selecionado")
-      val novo = produto.copy {
-        movimento = null
-        vencimento = null
-        vencimentoEdit = null
-        dataEntrada = LocalDate.now()
-        dataEntradaEdit = LocalDate.now()
-        tipoEdit = null
-        tipo = ETipo.INV.tipo
-      }
-      subView.formAdd(novo) { novoEditado ->
-        novoEditado.update()
-        updateView()
-      }
+    val selecionado = subView.produtosSelecionados()
+    val produto = selecionado.firstOrNull() ?: fail("Nenhum produto selecionado")
+    val novo = produto.copy {
+      movimento = null
+      vencimento = null
+      vencimentoEdit = null
+      dataEntrada = LocalDate.now()
+      dataEntradaEdit = LocalDate.now()
+      tipoEdit = null
+      tipo = ETipo.INV.tipo
+    }
+    subView.formAdd(novo) { novoEditado ->
+      novoEditado.update()
+      updateView()
     }
   }
   

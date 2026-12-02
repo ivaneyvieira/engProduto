@@ -17,7 +17,6 @@ class TabAtacadoViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
       val filtro = subView.filtro()
       val produtos = ProdutoSaldoAtacado.findProdutoSaldo(filtro).filter { nota ->
         (nota.estoqueDSAtacado ?: 0) != 0 || (nota.estoqueMFAtacado ?: 0) != 0 || (nota.estoqueMRAtacado
@@ -26,7 +25,6 @@ class TabAtacadoViewModel(val viewModel: ProdutoViewModel) {
       }
       
       subView.updateProdutos(produtos)
-    }
   }
   
   fun geraPlanilha(produtos: List<ProdutoSaldoAtacado>): ByteArray { //val planilha = PlanilhaProdutoSaldo()

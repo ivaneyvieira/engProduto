@@ -10,11 +10,9 @@ import br.com.astrosoft.produto.model.beans.ProdutoInventario
 class TabDadosValidadeViewModel(val viewModel: ProdutoViewModel) {
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
-      val filtro = subView.filtro()
-      val produtos = DadosValidade.findAll(filtro)
-      subView.updateProdutos(produtos)
-    }
+    val filtro = subView.filtro()
+    val produtos = DadosValidade.findAll(filtro)
+    subView.updateProdutos(produtos)
   }
   
   fun salvaInventario(bean: DadosValidade?) = viewModel.exec {
