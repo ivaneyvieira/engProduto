@@ -67,6 +67,7 @@ data class FiltroProdutoSaldo(
     val saldo: Int,
     val consumo: EConsumo,
     val update: Boolean,
+    val tipoGrade: ETipoGrade = ETipoGrade.T,
 ) {
   fun lojaSigla(): String {
     return saci.allLojas().firstOrNull { it.no == loja }?.sname ?: ""
@@ -119,4 +120,10 @@ enum class ETipoSaldo(val descricao: String) {
   VAREJO("Varejo"),
   ATACADO("Atacado"),
   TOTAL("Total")
+}
+
+enum class ETipoGrade(val descricao: String) {
+  A("Ativa"),
+  I("Inativa"),
+  T("Todas")
 }

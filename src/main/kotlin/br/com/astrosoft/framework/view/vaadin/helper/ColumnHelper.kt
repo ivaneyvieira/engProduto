@@ -32,10 +32,12 @@ import java.time.LocalTime
 import java.util.*
 import kotlin.reflect.KProperty1
 
-fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(iconButton: VaadinIcon, tooltip: String? = null,
-                                                   execButton: (T) -> Unit = {},
-                                                   configIcon: (Icon, T) -> Unit = { _, _ -> },
-                                                   block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(
+    iconButton: VaadinIcon,
+    tooltip: String? = null,
+    execButton: (T) -> Unit = {},
+    configIcon: (Icon, T) -> Unit = { _, _ -> },
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return addComponentColumn { bean ->
     val iconCreate = iconButton.create().apply {
       configIcon(this, bean)
@@ -60,9 +62,12 @@ fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(iconButton: VaadinIcon, toolt
   }
 }
 
-fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(iconButton: VaadinIcon, tooltip: String? = null,
-                                                   header: String? = null, configIcon: (Icon, T) -> Unit = { _, _ -> },
-                                                   execButton: (T) -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(
+    iconButton: VaadinIcon,
+    tooltip: String? = null,
+    header: String? = null,
+    configIcon: (Icon, T) -> Unit = { _, _ -> },
+    execButton: (T) -> Unit = {}): Column<T> {
   return addColumnButton(iconButton, tooltip, execButton, configIcon) {
     this.setHeader(header)
     this.isAutoWidth = true
@@ -71,11 +76,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).addColumnButton(iconButton: VaadinIcon, toolt
   }
 }
 
-private fun <T : Any> (@VaadinDsl Grid<T>).addColumnDownload2(iconButton: VaadinIcon, tooltip: String? = null,
-                                                              configIcon: (Icon, T) -> Unit = { _, _ -> },
-                                                              filename: (T) -> String,
-                                                              execButton: (T) -> ByteArray? = { null },
-                                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+private fun <T : Any> (@VaadinDsl Grid<T>).addColumnDownload2(
+    iconButton: VaadinIcon,
+    tooltip: String? = null,
+    configIcon: (Icon, T) -> Unit = { _, _ -> },
+    filename: (T) -> String,
+    execButton: (T) -> ByteArray? = { null },
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return addComponentColumn { bean ->
     val iconCreate = iconButton.create().apply {
       configIcon(this, bean)
@@ -100,11 +107,13 @@ private fun <T : Any> (@VaadinDsl Grid<T>).addColumnDownload2(iconButton: Vaadin
   }
 }
 
-fun <T : Any> (@VaadinDsl Grid<T>).addColumnDownload(iconButton: VaadinIcon, tooltip: String? = null,
-                                                     header: String? = null,
-                                                     configIcon: (Icon, T) -> Unit = { _, _ -> },
-                                                     filename: (T) -> String,
-                                                     execButton: (T) -> ByteArray? = { null }): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).addColumnDownload(
+    iconButton: VaadinIcon,
+    tooltip: String? = null,
+    header: String? = null,
+    configIcon: (Icon, T) -> Unit = { _, _ -> },
+    filename: (T) -> String,
+    execButton: (T) -> ByteArray? = { null }): Column<T> {
   return addColumnDownload2(iconButton, tooltip, configIcon, filename, execButton) {
     this.setHeader(header)
     this.isAutoWidth = true
@@ -133,10 +142,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).addColumnSeq(label: String, width: String? = 
 }
 
 @JvmName("columnProvider")
-fun <T : Any, V : Any> (@VaadinDsl Grid<T>).columnGrid(valueProvider: ValueProvider<T, V?>, key: String? = null,
-                                                       header: String? = null, width: String? = null,
-                                                       isExpand: Boolean = false,
-                                                       block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any, V : Any> (@VaadinDsl Grid<T>).columnGrid(
+    valueProvider: ValueProvider<T, V?>,
+    key: String? = null,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.column(valueProvider) {
     this.key = key
     this.setHeader(header ?: "")
@@ -158,9 +170,12 @@ fun <T : Any, V : Any> (@VaadinDsl Grid<T>).columnGrid(valueProvider: ValueProvi
 }
 
 @JvmName("columnString")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, String?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, String?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property).apply {
     this.setHeader(header ?: property.name)
     this.isResizable = true
@@ -183,9 +198,12 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, String?>, 
 }
 
 @JvmName("columnSet")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Set<Any>>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Set<Any>>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property = property, renderer = SetRenderer(property)).apply {
     this.setHeader(header ?: property.name)
     if (isExpand) {
@@ -207,24 +225,22 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Set<Any>>,
 }
 
 @JvmName("columnBoolean")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Boolean?>, header: String? = null,
-                                              width: String? = null,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Boolean?>,
+    header: String? = null,
+    width: String? = null,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   val column: Column<T> = this.addComponentColumn { bean ->
     val boleanValue = property.get(bean) ?: false
     if (boleanValue) VaadinIcon.CHECK_SQUARE_O.create()
     else VaadinIcon.THIN_SQUARE.create()
   }
-  if (isExpand) {
-    column.isExpand = true
+  column.isExpand = false
+  if (width != null) {
+    column.isAutoWidth = false
+    column.width = width
   } else {
-    column.isExpand = false
-    if (width != null) {
-      column.isAutoWidth = false
-      column.width = width
-    } else {
-      column.isAutoWidth = true
-    }
+    column.isAutoWidth = true
   }
   column.isResizable = true
   column.setHeader(header ?: property.name)
@@ -235,10 +251,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Boolean?>,
 }
 
 @JvmName("columnLocalDate")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalDate?>, header: String? = null,
-                                              width: String? = "120px", isExpand: Boolean = false,
-                                              pattern: String = DATE_PATTERN,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, LocalDate?>,
+    header: String? = null,
+    width: String? = "120px",
+    isExpand: Boolean = false,
+    pattern: String = DATE_PATTERN,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, renderer = LocalDateRenderer({
     property.get(it)
   }, pattern)).apply {
@@ -268,10 +287,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalDate?
 }
 
 @JvmName("columnDate")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Date?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              pattern: String = DATE_PATTERN,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Date?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = DATE_PATTERN,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, renderer = TextRenderer { bean ->
     val date = property.get(bean)
     date.format(pattern)
@@ -297,10 +319,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Date?>, he
 }
 
 @JvmName("columnLocalTime")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalTime?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              pattern: String = TIME_PATTERN,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, LocalTime?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = TIME_PATTERN,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, TextRenderer { bean ->
     val hora = property.get(bean)
     hora.format(pattern)
@@ -325,10 +350,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalTime?
 }
 
 @JvmName("columnTime")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Time?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              pattern: String = TIME_PATTERN,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Time?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = TIME_PATTERN,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, TextRenderer { bean ->
     val hora = property.get(bean)
     hora.format(pattern)
@@ -358,10 +386,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Time?>, he
 }
 
 @JvmName("columnLocalDateTime")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalDateTime?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              pattern: String = DATETIME_PATTERN,
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, LocalDateTime?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = DATETIME_PATTERN,
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, renderer = LocalDateTimeRenderer({
     property.get(it)
   }, pattern)).apply {
@@ -391,10 +422,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, LocalDateT
 }
 
 @JvmName("columnDouble")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Double?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false,
-                                              pattern: String = "#,##0.00",
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Double?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = "#,##0.00",
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, renderer = NumberRenderer({
     property.get(it)
   }, DecimalFormat(pattern))).apply {
@@ -424,9 +458,13 @@ fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Double?>, 
 }
 
 @JvmName("columnInt")
-fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(property: KProperty1<T, Int?>, header: String? = null,
-                                              width: String? = null, isExpand: Boolean = false, pattern: String = "0",
-                                              block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
+fun <T : Any> (@VaadinDsl Grid<T>).columnGrid(
+    property: KProperty1<T, Int?>,
+    header: String? = null,
+    width: String? = null,
+    isExpand: Boolean = false,
+    pattern: String = "0",
+    block: (@VaadinDsl Column<T>).() -> Unit = {}): Column<T> {
   return this.addColumnFor(property, renderer = NumberRenderer({
     property.get(it)
   }, DecimalFormat(pattern))).apply {

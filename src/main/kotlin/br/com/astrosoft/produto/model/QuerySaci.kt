@@ -1304,6 +1304,7 @@ class QuerySaci : QueryDB(database) {
       this.addOptionalParameter("saldo", filtro.saldo)
       this.addOptionalParameter("consumo", filtro.consumo.value)
       this.addOptionalParameter("update", filtro.update)
+      this.addOptionalParameter("tipoGrade", filtro.tipoGrade.name)
       this.addOptionalParameter("comGrade", filtro.comGrade.let { if (it) "S" else "N" })
     }
   }

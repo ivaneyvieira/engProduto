@@ -51,9 +51,9 @@ abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
         posicao = progressIndeterminate.value
         val resto = 1.0 - posicao
         ui.access {
-          progressIndeterminate.value = posicao + resto / 4
+          progressIndeterminate.value = posicao + resto / 20
         }
-        delay(Duration.ofMillis(800))
+        delay(Duration.ofMillis(150))
       }
       ui.access {
         progressIndeterminate.isIndeterminate = true

@@ -50,7 +50,7 @@ CREATE TEMPORARY TABLE T_PRD
 SELECT P.no                                    AS prdno,
        TRIM(P.no) * 1                          AS codigo,
        TRIM(MID(P.name, 1, 37))                AS descricao,
-       TRIM(MID(P.name, 38, 3))                AS unidade,
+       P.unit                                  AS unidade,
        P.taxno                                 AS tributacao,
        IFNULL(R.form_label, '')                AS rotulo,
        N.ncm                                   AS ncm,
@@ -216,7 +216,7 @@ SELECT loja,
        localizacao,
        prdnoRel,
        codigoRel,
-       gradeInativa
+       IFNULL(gradeInativa, 0) AS gradeInativa
 FROM
   T_PRDSTK              AS S
     LEFT JOIN T_STKLOJA AS L
@@ -224,3 +224,5 @@ FROM
 WHERE (@PESQUISA = '' OR codigo = @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR gradeProduto LIKE @PESQUISA_START OR
        unidade = @PESQUISA OR tributacao = @PESQUISA OR rotulo LIKE @PESQUISA_START OR ncm LIKE @PESQUISA_START OR
        fornecedor = @PESQUISA OR abrev LIKE @PESQUISA_LIKE OR tipoValidade LIKE @PESQUISA_LIKE OR cl = @PESQUISA)
+  AND ((:tipoGrade = 'A' AND IFNULL(gradeInativa, 0) = 0) OR (:tipoGrade = 'I' AND IFNULL(gradeInativa, 0) != 0) OR
+       (:tipoGrade = 'T'))

@@ -33,6 +33,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   private lateinit var cmbLetraDup: Select<ELetraDup>
   private lateinit var cmdEstoque: Select<EEstoque>
   private lateinit var cmbTipoSaldo: Select<ETipoSaldo>
+  private lateinit var cmbTipoGrade: Select<ETipoGrade>
   private lateinit var edtSaldo: IntegerField
   private lateinit var chkGrade: Checkbox
   
@@ -158,6 +159,17 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
             viewModel.updateView()
           }
         }
+        cmbTipoGrade = select("Grade") {
+          this.width = "6rem"
+          this.setItems(ETipoGrade.entries)
+          this.setItemLabelGenerator { item ->
+            item.descricao
+          }
+          this.value = ETipoGrade.T
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
         cmbTipoSaldo = select("Tipo Saldo") {
           this.width = "6rem"
           this.setItems(ETipoSaldo.entries)
@@ -249,7 +261,8 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       saldo = edtSaldo.value ?: 0,
       consumo = cmbConsumo.value ?: EConsumo.TODOS,
       update = true,
-      comGrade = true
+      comGrade = true,
+      tipoGrade = cmbTipoGrade.value ?: ETipoGrade.T
     )
   }
   
