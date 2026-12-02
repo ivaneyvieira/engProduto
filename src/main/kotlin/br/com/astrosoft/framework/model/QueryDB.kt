@@ -4,6 +4,7 @@ import br.com.astrosoft.framework.model.exceptions.EModelFail
 import br.com.astrosoft.framework.util.SystemUtils.readFile
 import br.com.astrosoft.framework.util.format
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
@@ -13,6 +14,7 @@ import org.sql2o.Query
 import org.sql2o.Sql2o
 import java.time.LocalDate
 import kotlin.reflect.KClass
+import kotlin.time.Duration
 import kotlin.time.measureTime
 
 typealias QueryHandler = Query.() -> Unit
@@ -85,6 +87,20 @@ open class QueryDB(database: DatabaseConfig) {
     val updates = if (statements.size > 1) statements.subList(0, lastIndex) else emptyList()
     return transaction { con ->
       scriptSQL(con, updates, lambda)
+      val ret: List<T> = querySQL(con, query, classes, lambda)
+      ret
+    }
+  }
+  
+  protected suspend fun <T : Any> querySuspend(
+      file: String, classes: KClass<T>, sqlLazy: SqlLazy = SqlLazy(), lambda: QueryHandler = {}): List<T> {
+    val statements = toStratments(file)
+    if (statements.isEmpty()) return emptyList()
+    val lastIndex = statements.lastIndex
+    val query = statements[lastIndex] + " " + sqlLazy.toSQL()
+    val updates = if (statements.size > 1) statements.subList(0, lastIndex) else emptyList()
+    return transactionSuspend { con ->
+      this.scriptSQLSuspend(con, updates, lambda)
       val ret: List<T> = querySQL(con, query, classes, lambda)
       ret
     }
@@ -169,29 +185,71 @@ open class QueryDB(database: DatabaseConfig) {
       
       val tempoExecucao = measureTime {
         stratments.forEach { sql ->
-          val query = con.createQueryConfig(sql)
-          query.parametros.clear()
-          query.lambda()
-          query.executeUpdate()
-          var sqlParam = sql
-          query.parametros.forEach { (name, value) ->
-            val param = ":$name"
-            if(sqlParam.contains(param)) {
-              sqlParam = sqlParam.replace(param, value)
-            }
-          }
+          val query = executeScript(con, sql, lambda)
+          val sqlParam = sqlParam(sql, query)
           stratmentsParam.append(sqlParam).append(";")
           println(sqlParam)
         }
       }
-      if (tempoExecucao.inWholeSeconds > TEMPO_LOG) {
-        val tempo = tempoExecucao.inWholeMilliseconds * 1.00 / 1000.00
-        val sql = stratmentsParam.toString()
-        addLog(appName = "engEstoque", tipo = "SQL", sqlStatements = sql, tempo = tempo)
-      }
+      saveLog(tempoExecucao, stratmentsParam)
     } catch (e: Exception) {
       e.printStackTrace()
       failDB(e.message)
+    }
+  }
+  
+  
+  private suspend fun scriptSQLSuspend(con: Connection, stratments: List<String>, lambda: QueryHandler = {}) {
+    try {
+      val stratmentsParam = StringBuilder()
+      
+      val tempoExecucao = measureTime {
+        stratments.forEach { sql ->
+          val query = executeScriptSuspend(con, sql, lambda)
+          val sqlParam = sqlParam(sql, query)
+          stratmentsParam.append(sqlParam).append(";")
+          println(sqlParam)
+        }
+      }
+      saveLog(tempoExecucao, stratmentsParam)
+    } catch (e: Exception) {
+      e.printStackTrace()
+      failDB(e.message)
+    }
+  }
+  
+  
+  private fun saveLog(tempoExecucao: Duration, stratmentsParam: StringBuilder) {
+    if (tempoExecucao.inWholeSeconds > TEMPO_LOG) {
+      val tempo = tempoExecucao.inWholeMilliseconds * 1.00 / 1000.00
+      val sql = stratmentsParam.toString()
+      addLog(appName = "engEstoque", tipo = "SQL", sqlStatements = sql, tempo = tempo)
+    }
+  }
+  
+  private fun QueryDB.sqlParam(sql: String, query: Query): String {
+    var sqlParam = sql
+    query.parametros.forEach { (name, value) ->
+      val param = ":$name"
+      if (sqlParam.contains(param)) {
+        sqlParam = sqlParam.replace(param, value)
+      }
+    }
+    return sqlParam
+  }
+  
+  private fun executeScript(con: Connection, sql: String, lambda: QueryHandler): Query {
+    val query = con.createQueryConfig(sql)
+    query.parametros.clear()
+    query.lambda()
+    query.executeUpdate()
+    return query
+  }
+  
+  private suspend fun executeScriptSuspend(con: Connection, sql: String, lambda: QueryHandler): Query {
+    return withContext(Dispatchers.IO) {
+      ensureActive()
+      executeScript(con, sql, lambda)
     }
   }
   
@@ -265,7 +323,7 @@ open class QueryDB(database: DatabaseConfig) {
   
   fun Query.addOptionalParameter(name: String, value: Boolean): Query {
     if (this.paramNameToIdxMap.containsKey(name)) this.addParameter(name, value)
-    this.parametros[name] = value.let{ if(value) "1" else "0"}
+    this.parametros[name] = value.let { if (value) "1" else "0" }
     return this
   }
   
@@ -282,6 +340,15 @@ open class QueryDB(database: DatabaseConfig) {
       ret
     }
   }
+  
+  protected suspend fun <T> transactionSuspend(block: suspend (Connection) -> T): T {
+    return sql2o.beginTransaction().use { con ->
+      val ret = block(con)
+      con.commit()
+      ret
+    }
+  }
+  
 }
 
 data class ScripyUpdate(val query: Query, val queryText: String)

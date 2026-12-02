@@ -7,6 +7,7 @@ import br.com.astrosoft.framework.viewmodel.fail
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaProdutoSaldo
 import br.com.astrosoft.produto.model.printText.PrintProdutos
+import kotlinx.coroutines.runBlocking
 
 class TabProdutoListViewModel(val viewModel: ProdutoViewModel) {
   fun findLoja(storeno: Int): Loja? {
@@ -21,7 +22,9 @@ class TabProdutoListViewModel(val viewModel: ProdutoViewModel) {
   fun updateView() = viewModel.exec {
     subView.execThread {
       val filtro = subView.filtro()
-      val produtos = ProdutoSaldo.findProdutoSaldo(filtro)
+      val produtos = runBlocking {
+        ProdutoSaldo.findProdutoSaldo(filtro)
+      }
       subView.updateProdutos(produtos)
     }
   }

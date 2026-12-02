@@ -42,7 +42,7 @@ class ProdutoSaldo(
   }
   
   companion object {
-    fun findProdutoSaldo(filtro: FiltroProdutoSaldo): List<ProdutoSaldo> {
+    suspend fun findProdutoSaldo(filtro: FiltroProdutoSaldo): List<ProdutoSaldo> {
       return saci.findProdutoSaldo(filtro)
     }
   }

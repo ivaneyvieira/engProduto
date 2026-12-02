@@ -8,7 +8,7 @@ val vaadinSimpleSecurityVersion: String by extra
 val slf4jVersion: String by extra
 
 plugins {
-  kotlin("jvm") version "2.2.0"
+  kotlin("jvm") version "2.2.20"
   application
   id("com.vaadin") version "24.9.13"
 }
@@ -36,7 +36,7 @@ dependencies {
   // Vaadin
   implementation("com.vaadin:vaadin-core:$vaadinVersion") {
     afterEvaluate {
-      if (vaadin.productionMode.get()) {
+      if (vaadin.effective.productionMode.get()) {
         exclude(module = "vaadin-dev")
       }
     }
@@ -107,10 +107,6 @@ java {
 application {
   //mainClass.set("br.com.astrosoft.produto.viewmodel.estoqueCD.ProcessamentoKardecKt")
   mainClass.set("br.com.astrosoft.framework.view.layout.MainKt")
-}
-
-tasks.wrapper {
-  distributionType = Wrapper.DistributionType.ALL
 }
 
 
