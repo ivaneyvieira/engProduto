@@ -8,36 +8,53 @@ import br.com.astrosoft.framework.viewmodel.IViewUI
 import br.com.astrosoft.produto.model.beans.Rota
 import com.github.mvysny.karibudsl.v10.horizontalLayout
 import com.github.mvysny.karibudsl.v10.isExpand
-import com.github.mvysny.karibudsl.v10.progressBar
 import com.vaadin.flow.component.UI
 import com.vaadin.flow.component.grid.Grid
 import com.vaadin.flow.component.grid.GridVariant.*
-import com.vaadin.flow.component.orderedlayout.FlexComponent
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout
 import com.vaadin.flow.component.orderedlayout.VerticalLayout
+import com.vaadin.flow.component.progressbar.ProgressBar
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.time.delay
+import java.time.Duration
 import kotlin.reflect.KClass
 
 abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
+  val scope = CoroutineScope(
+    SupervisorJob() + Dispatchers.Default
+  )
   protected val gridPanel: Grid<T> = Grid(classGrid.java, false)
   protected abstract fun HorizontalLayout.toolBarConfig()
   protected abstract fun Grid<T>.gridPanel()
   private val progressIndeterminate = progressIndeterminate()
- 
-  private fun progressIndeterminate(): VerticalLayout {
-    return VerticalLayout().apply {
+  
+  private fun progressIndeterminate(): ProgressBar {
+    return ProgressBar().apply {
       this.isVisible = false
       this.setWidthFull()
-      alignItems = FlexComponent.Alignment.CENTER
-      progressBar {
-        this.width = "100%"
-        isIndeterminate = true
-        //this.element.style.set("--vaadin-progress-bar-height", "1rem")
-      }
+      this.isIndeterminate = false
     }
   }
+
+  private val ui = UI.getCurrent()
   
   fun loadingGrid() {
     progressIndeterminate.isVisible = true
+    progressIndeterminate.value = 0.0
+    scope.launch {
+      var posicao = 0.00
+      while(posicao <= 0.99) {
+        posicao = progressIndeterminate.value
+        val resto = 1.0 - posicao
+        ui.access {
+          progressIndeterminate.value = posicao + resto / 4
+        }
+        delay(Duration.ofMillis(800))
+      }
+    }
   }
   
   override fun createComponent() = VerticalLayout().apply {
