@@ -43,6 +43,7 @@ abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
   
   fun loadingGrid() {
     progressIndeterminate.isVisible = true
+    progressIndeterminate.isIndeterminate = false
     progressIndeterminate.value = 0.0
     scope.launch {
       var posicao = 0.00
@@ -53,6 +54,9 @@ abstract class TabPanelGrid<T : Any>(classGrid: KClass<T>) : ITabPanel {
           progressIndeterminate.value = posicao + resto / 4
         }
         delay(Duration.ofMillis(800))
+      }
+      ui.access {
+        progressIndeterminate.isIndeterminate = true
       }
     }
   }
