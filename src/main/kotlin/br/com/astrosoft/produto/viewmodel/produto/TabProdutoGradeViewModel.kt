@@ -7,8 +7,15 @@ import br.com.astrosoft.framework.viewmodel.fail
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaProdutoSaldo
 import br.com.astrosoft.produto.model.printText.PrintProdutos
+import kotlinx.coroutines.*
 
 class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
+  val scope = CoroutineScope(
+    SupervisorJob() + Dispatchers.Default
+  )
+  
+  var job: Job? = null
+  
   fun findLoja(storeno: Int): Loja? {
     val lojas = Loja.allLojas()
     return lojas.firstOrNull { it.no == storeno }
@@ -19,10 +26,30 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun updateView() = viewModel.exec {
-    subView.execThread {
-      val filtro = subView.filtro()
-      val produtos = ProdutoSaldo.findProdutoSaldo(filtro)
-      subView.updateProdutos(produtos)
+    job?.cancel()
+    
+    val viewUI = subView.viewUI()
+    val filtro = subView.filtro()
+    job = scope.launch {
+      try {
+        viewUI.update {
+          subView.loadingGrid()
+        }
+        val produtos = withContext(Dispatchers.IO) {
+          ProdutoSaldo.findProdutoSaldo(filtro)
+        }
+        ensureActive()
+        val currentJob = coroutineContext[Job]
+        viewUI.update {
+          if (job === currentJob && viewUI.isAttached()) {
+            subView.updateProdutos(produtos)
+          }
+        }
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        fail(e.message ?: "Erro ao consultar produtos")
+      }
     }
   }
   
@@ -70,7 +97,7 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun ativaGrade() {
-    subView.produtosSelecionados().forEach {prd ->
+    subView.produtosSelecionados().forEach { prd ->
       prd.gradeInativa = false
       prd.salva()
     }
@@ -78,7 +105,7 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun inativaGrade() {
-    subView.produtosSelecionados().forEach {prd ->
+    subView.produtosSelecionados().forEach { prd ->
       prd.gradeInativa = true
       prd.salva()
     }
@@ -92,6 +119,7 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
 interface ITabProdutoGrade : ITabView {
   fun filtro(): FiltroProdutoSaldo
   fun updateProdutos(produtos: List<ProdutoSaldo>)
+  fun loadingGrid()
   fun produtosSelecionados(): List<ProdutoSaldo>
   fun openValidade(tipoValidade: Int, tempoValidade: Int, block: (ValidadeSaci) -> Unit)
 }

@@ -1,7 +1,7 @@
 package br.com.astrosoft.produto.view.devForReceb
 
-import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.util.format
+import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.view.vaadin.TabPanelGrid
 import br.com.astrosoft.framework.view.vaadin.buttonPlanilha
 import br.com.astrosoft.framework.view.vaadin.helper.*
@@ -126,7 +126,6 @@ class TabNotaPedido(val viewModel: TabNotaPedidoViewModel) :
     
     addColumnButton(iconButton = VaadinIcon.NEWSPAPER, tooltip = "Observação", header = "Obs") { nota ->
       if (nota.xano == null) {
-        updateUI()
         adicionaNota(nota) {
           viewModel.updateView { lista ->
             val notaNova = lista.firstOrNull {

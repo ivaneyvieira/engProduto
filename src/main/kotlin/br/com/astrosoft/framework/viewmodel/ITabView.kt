@@ -13,4 +13,11 @@ interface ITabView {
                      printEvent: (impressora: String) -> Unit = {}): IPrinter
   
   fun execThread(block: () -> Unit)
+  
+  fun viewUI(): IViewUI
+}
+
+interface IViewUI {
+  fun update(exec : () -> Unit)
+  fun isAttached(): Boolean
 }

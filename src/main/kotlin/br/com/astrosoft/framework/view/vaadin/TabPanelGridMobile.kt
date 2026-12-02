@@ -4,6 +4,7 @@ import br.com.astrosoft.framework.model.printText.IPrinter
 import br.com.astrosoft.framework.view.vaadin.helper.ITabPanel
 import br.com.astrosoft.framework.view.vaadin.helper.UIThread
 import br.com.astrosoft.framework.view.vaadin.helper.updateItens
+import br.com.astrosoft.framework.viewmodel.IViewUI
 import br.com.astrosoft.produto.model.beans.Rota
 import com.github.mvysny.karibudsl.v10.horizontalLayout
 import com.github.mvysny.karibudsl.v10.isExpand
@@ -78,5 +79,9 @@ abstract class TabPanelGridMobile<T : Any>(classGrid: KClass<T>) : ITabPanel {
   
   override fun execThread(block: () -> Unit) {
     UIThread(UI.getCurrent(), block).start()
+  }
+  
+  override fun viewUI(): IViewUI {
+    return VaadinViewUI()
   }
 }

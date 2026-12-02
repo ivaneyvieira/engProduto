@@ -101,18 +101,18 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
             viewModel.updateView()
           }
         }
-        button("Ativa Grade"){
+        button("Ativa Grade") {
           this.icon = VaadinIcon.PLUS.create()
           addClickListener {
-            if(chkGrade.value == true) {
+            if (chkGrade.value == true) {
               viewModel.ativaGrade()
             }
           }
         }
-        button("Inativa Grade"){
+        button("Inativa Grade") {
           this.icon = VaadinIcon.MINUS.create()
           addClickListener {
-            if(chkGrade.value == true) {
+            if (chkGrade.value == true) {
               viewModel.inativaGrade()
             }
           }
@@ -211,8 +211,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   override fun Grid<ProdutoSaldo>.gridPanel() {
     this.addClassName("styling")
     selectionMode = Grid.SelectionMode.MULTI
-    this.addColumnSeq("Seq", width = "50px")
-    //columnGrid(ProdutoSaldo::loja, header = "Loja")
+    this.addColumnSeq("Seq", width = "50px") //columnGrid(ProdutoSaldo::loja, header = "Loja")
     columnGrid(ProdutoSaldo::codigo, header = "Código").right()
     columnGrid(ProdutoSaldo::descricao, header = "Descrição").expand()
     columnGrid(ProdutoSaldo::gradeProduto, header = "Grade")
@@ -220,8 +219,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
     columnGrid(ProdutoSaldo::unidade, header = "Un")
     columnGrid(ProdutoSaldo::qttyVarejo, header = "Varejo")
     columnGrid(ProdutoSaldo::qttyAtacado, header = "Atacado")
-    columnGrid(ProdutoSaldo::qttyTotal, header = "Total")
-    //columnGrid(ProdutoSaldo::estoqueLojas, header = "Est Lojas")
+    columnGrid(ProdutoSaldo::qttyTotal, header = "Total") //columnGrid(ProdutoSaldo::estoqueLojas, header = "Est Lojas")
     columnGrid(ProdutoSaldo::tributacao, header = "CST")
     columnGrid(ProdutoSaldo::rotulo, header = "Rotulo")
     columnGrid(ProdutoSaldo::ncm, header = "NCM")
@@ -236,7 +234,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   
   override fun filtro(): FiltroProdutoSaldo {
     return FiltroProdutoSaldo(
-      loja =  0,
+      loja = 0,
       temLoja = false,
       pesquisa = edtPesquisa.value ?: "",
       produto = edtProduto.value ?: "",
