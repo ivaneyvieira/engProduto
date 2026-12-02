@@ -120,6 +120,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       }
       horizontalLayout {
         cmbCartacer = select("Caracter") {
+          this.width = "6rem"
           this.setItems(ECaracter.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -130,7 +131,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
           }
         }
         cmbConsumo = select("Consumo") {
-          this.width = "100px"
+          this.width = "6rem"
           this.setItems(EConsumo.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -141,6 +142,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
           }
         }
         cmbLetraDup = select("Letra Dup") {
+          this.width = "6rem"
           this.setItems(ELetraDup.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -157,6 +159,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
           }
         }
         cmbTipoSaldo = select("Tipo Saldo") {
+          this.width = "6rem"
           this.setItems(ETipoSaldo.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -167,6 +170,7 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
           }
         }
         cmdEstoque = select("Estoque") {
+          this.width = "6rem"
           this.setItems(EEstoque.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -177,19 +181,13 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
           }
         }
         edtSaldo = integerField("Saldo") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.value = null
           this.addThemeVariants(TextFieldVariant.LUMO_ALIGN_RIGHT)
           addValueChangeListener {
             viewModel.updateView()
-          }
-        }
-        
-        button("Cadastra Validade") {
-          onClick {
-            viewModel.cadastraValidade()
           }
         }
         
