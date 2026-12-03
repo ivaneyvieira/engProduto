@@ -116,8 +116,7 @@ FROM
                USING (prdno)
     LEFT JOIN  T_GRADE AS G
                ON G.prdno = S.prdno AND G.grade = S.grade
-WHERE storeno IN (2, 3, 4, 5, 8)
-  AND :update = TRUE
+WHERE :update = TRUE
 GROUP BY prdno, gradeProduto;
 
 DROP TEMPORARY TABLE IF EXISTS T_STK;
