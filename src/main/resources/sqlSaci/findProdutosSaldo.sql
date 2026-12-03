@@ -103,19 +103,19 @@ CREATE TEMPORARY TABLE T_STKLOJA
 (
   PRIMARY KEY (prdno, gradeProduto)
 )
-SELECT prdno                                            AS prdno,
-       IF(:grade = 'S', grade, '')                      AS gradeProduto,
+SELECT S.prdno                                          AS prdno,
+       IF(:grade = 'S', S.grade, '')                    AS gradeProduto,
        SUM(qtty_varejo + qtty_atacado) / 1000           AS estoqueLojas,
        SUM(qtty_varejo) / 1000                          AS estoqueLojasVarejo,
        SUM(qtty_atacado) / 1000                         AS estoqueLojasAtacado,
        SUM((qtty_atacado / 1000) * (cm_varejo / 10000)) AS custoLojasAtacado,
-       SUM(IFNULL(G.inativo, 0) != 0) != 0              AS gradeInativa
+       SUM(IFNULL(G.inativo, 1) != 0) != 0              AS gradeInativa
 FROM
-  sqldados.stk
+  sqldados.stk         AS S
     INNER JOIN T_PRD
                USING (prdno)
     LEFT JOIN  T_GRADE AS G
-               USING (prdno, grade)
+               ON G.prdno = S.prdno AND G.grade = S.grade
 WHERE storeno IN (2, 3, 4, 5, 8)
   AND :update = TRUE
 GROUP BY prdno, gradeProduto;
@@ -216,7 +216,7 @@ SELECT loja,
        localizacao,
        prdnoRel,
        codigoRel,
-       IFNULL(gradeInativa, 0) AS gradeInativa
+       IFNULL(gradeInativa, 1) AS gradeInativa
 FROM
   T_PRDSTK              AS S
     LEFT JOIN T_STKLOJA AS L
@@ -224,5 +224,5 @@ FROM
 WHERE (@PESQUISA = '' OR codigo = @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR gradeProduto LIKE @PESQUISA_START OR
        unidade = @PESQUISA OR tributacao = @PESQUISA OR rotulo LIKE @PESQUISA_START OR ncm LIKE @PESQUISA_START OR
        fornecedor = @PESQUISA OR abrev LIKE @PESQUISA_LIKE OR tipoValidade LIKE @PESQUISA_LIKE OR cl = @PESQUISA)
-  AND ((:tipoGrade = 'A' AND IFNULL(gradeInativa, 0) = 0) OR (:tipoGrade = 'I' AND IFNULL(gradeInativa, 0) != 0) OR
+  AND ((:tipoGrade = 'A' AND IFNULL(gradeInativa, 0) = 0) OR (:tipoGrade = 'I' AND IFNULL(gradeInativa, 1) != 0) OR
        (:tipoGrade = 'T'))

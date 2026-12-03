@@ -105,11 +105,13 @@ class TabProdutoGradeViewModel(val viewModel: ProdutoViewModel) {
   }
   
   fun inativaGrade() {
-    subView.produtosSelecionados().forEach { prd ->
-      prd.gradeInativa = true
-      prd.salva()
+    viewModel.view.showQuestion("Confirma Inativar Grade") {
+      subView.produtosSelecionados().forEach { prd ->
+        prd.gradeInativa = true
+        prd.salva()
+      }
+      updateView()
     }
-    updateView()
   }
   
   val subView
