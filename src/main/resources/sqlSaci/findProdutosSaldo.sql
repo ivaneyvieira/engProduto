@@ -136,6 +136,8 @@ FROM sqldados.stk AS S
 WHERE (S.storeno = :loja OR :loja = 0)
   AND :update = TRUE
   AND (:comGrade != 'S' OR grade != '')
+  AND ((:caracterGrade = 'S' AND S.grade REGEXP '^[*]+$') OR (:caracterGrade = 'N' AND S.grade NOT REGEXP '^[*]+$') OR
+       (:caracterGrade = 'T'))
 GROUP BY loja, prdno, gradeProduto;
 
 

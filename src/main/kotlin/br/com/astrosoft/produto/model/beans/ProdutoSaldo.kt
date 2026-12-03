@@ -60,6 +60,7 @@ data class FiltroProdutoSaldo(
     val tipo: Int,
     val cl: Int,
     val caracter: ECaracter,
+    val caracterGrade: ECaracterGrade = ECaracterGrade.TODOS,
     val letraDup: ELetraDup,
     val grade: Boolean,
     val tipoSaldo: ETipoSaldo,
@@ -75,6 +76,12 @@ data class FiltroProdutoSaldo(
 }
 
 enum class ECaracter(val value: String, val descricao: String) {
+  SIM("S", "Sim"),
+  NAO("N", "Não"),
+  TODOS("T", "Todos"),
+}
+
+enum class ECaracterGrade(val value: String, val descricao: String) {
   SIM("S", "Sim"),
   NAO("N", "Não"),
   TODOS("T", "Todos"),

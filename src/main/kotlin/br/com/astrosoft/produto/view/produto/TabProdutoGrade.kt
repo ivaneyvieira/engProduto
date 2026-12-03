@@ -28,7 +28,8 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
   private lateinit var edtRotulo: TextField
   private lateinit var edtTipo: IntegerField
   private lateinit var edtCl: IntegerField
-  private lateinit var cmbCartacer: Select<ECaracter>
+  private lateinit var cmbCartater: Select<ECaracter>
+  private lateinit var cmbCartaterGrade: Select<ECaracterGrade>
   private lateinit var cmbConsumo: Select<EConsumo>
   private lateinit var cmbLetraDup: Select<ELetraDup>
   private lateinit var cmdEstoque: Select<EEstoque>
@@ -120,13 +121,24 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
         }
       }
       horizontalLayout {
-        cmbCartacer = select("Caracter") {
+        cmbCartater = select("Caracter") {
           this.width = "6rem"
           this.setItems(ECaracter.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
           }
           this.value = ECaracter.TODOS
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
+        cmbCartaterGrade = select("Car Grade") {
+          this.width = "6rem"
+          this.setItems(ECaracterGrade.entries)
+          this.setItemLabelGenerator { item ->
+            item.descricao
+          }
+          this.value = ECaracterGrade.TODOS
           addValueChangeListener {
             viewModel.updateView()
           }
@@ -253,7 +265,8 @@ class TabProdutoGrade(val viewModel: TabProdutoGradeViewModel) : TabPanelGrid<Pr
       rotulo = edtRotulo.value ?: "",
       tipo = edtTipo.value ?: 0,
       cl = edtCl.value ?: 0,
-      caracter = cmbCartacer.value ?: ECaracter.TODOS,
+      caracter = cmbCartater.value ?: ECaracter.TODOS,
+      caracterGrade = cmbCartaterGrade.value ?: ECaracterGrade.TODOS,
       letraDup = cmbLetraDup.value ?: ELetraDup.TODOS,
       grade = chkGrade.value ?: true,
       tipoSaldo = cmbTipoSaldo.value ?: ETipoSaldo.TOTAL,
