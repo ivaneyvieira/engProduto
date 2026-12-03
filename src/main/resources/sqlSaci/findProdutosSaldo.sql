@@ -224,5 +224,5 @@ FROM
 WHERE (@PESQUISA = '' OR codigo = @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR gradeProduto LIKE @PESQUISA_START OR
        unidade = @PESQUISA OR tributacao = @PESQUISA OR rotulo LIKE @PESQUISA_START OR ncm LIKE @PESQUISA_START OR
        fornecedor = @PESQUISA OR abrev LIKE @PESQUISA_LIKE OR tipoValidade LIKE @PESQUISA_LIKE OR cl = @PESQUISA)
-  AND ((:tipoGrade = 'A' AND IFNULL(gradeInativa, 0) = 0) OR (:tipoGrade = 'I' AND IFNULL(gradeInativa, 1) != 0) OR
+  AND ((:tipoGrade = 'A' AND IFNULL(gradeInativa, 1) = 0) OR (:tipoGrade = 'I' AND IFNULL(gradeInativa, 1) != 0) OR
        (:tipoGrade = 'T'))
