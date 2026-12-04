@@ -69,12 +69,17 @@ class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
     viewModel.view.showReport(chave = "Vendas${System.nanoTime()}", report = file)
   }
   
-  fun formAssinaSeparacao(nota: NotaVendaRef) = viewModel.exec {
+  fun formAssinaSeparacao(notaUnica: NotaVendaRef) = viewModel.exec {
+    val listaNotas = subView.itensNotasSelecionados().ifEmpty {
+      listOf(notaUnica)
+    }
     subView.formAssinaSeparacao {
       val user = UserSaci.findUser(login)
       if (user.any { it.senha == senha }) {
         val userno = user.firstOrNull { it.senha == senha }?.no ?: 0
-        nota.updateUserSeparacao(userno = userno)
+        listaNotas.forEach { nota ->
+          nota.updateUserSeparacao(userno = userno)
+        }
         updateView()
       } else {
         viewModel.view.showError("Login ou senha inválidos")
