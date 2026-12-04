@@ -101,7 +101,7 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
     cmbTemEntrega = select("NF Ent") {
       this.width = "5rem"
       this.setItems(ETemEntrega.entries)
-      this.value = ETemEntrega.NAO
+      this.value = ETemEntrega.TODAS
       this.setItemLabelGenerator {
         it.descricao
       }
