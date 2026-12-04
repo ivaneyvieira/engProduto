@@ -76,17 +76,6 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
         viewModel.updateView()
       }
     }
-    cmbTemEntrega = select("NF Ent") {
-      this.width = "5rem"
-      this.setItems(ETemEntrega.entries)
-      this.value = ETemEntrega.NAO
-      this.setItemLabelGenerator {
-        it.descricao
-      }
-      addValueChangeListener {
-        viewModel.updateView()
-      }
-    }
     cmbImpressao = select("Impresso") {
       this.width = "4.5rem"
       this.setItems(EImpressao.entries)
@@ -102,6 +91,17 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
       this.width = "4.5rem"
       this.setItems(ESeparado.entries)
       this.value = ESeparado.NAO
+      this.setItemLabelGenerator {
+        it.descricao
+      }
+      addValueChangeListener {
+        viewModel.updateView()
+      }
+    }
+    cmbTemEntrega = select("NF Ent") {
+      this.width = "5rem"
+      this.setItems(ETemEntrega.entries)
+      this.value = ETemEntrega.NAO
       this.setItemLabelGenerator {
         it.descricao
       }
