@@ -111,20 +111,25 @@ SELECT loja, pdv, transacao, nfno, nfse, data AS dataVenda
 FROM T_NOTA
 GROUP BY loja, pdv, transacao;
 
-DROP TEMPORARY TABLE IF EXISTS T_MOTORISTA;
-CREATE TEMPORARY TABLE T_MOTORISTA
+DROP TABLE IF EXISTS T_CARGA;
+CREATE TEMPORARY TABLE T_CARGA
 (
   PRIMARY KEY (loja, pdv, transacao)
 )
-SELECT loja,
-       pdv,
-       transacao,
-       COUNT(*)                                                                                  AS ctMotorista,
-       MID(MAX(CONCAT(LPAD(IF(A.auxShort4 = 0, 0, A.date), 10, '0'), A.auxShort4)), 11, 100) * 1 AS noMotorista
+SELECT storenoNfr                                                                                             AS loja,
+       pdvnoNfr                                                                                               AS pdv,
+       xanoNfr                                                                                                AS transacao,
+       MID(MAX(CONCAT(LPAD(A.date, 10, '0'), LPAD(A.time, 10, '0'), LPAD(A.auxShort4, 10, '0'))), 1, 10) * 1  AS date,
+       MID(MAX(CONCAT(LPAD(A.date, 10, '0'), LPAD(A.time, 10, '0'), LPAD(A.auxShort4, 10, '0'))), 11, 10) * 1 AS time,
+       MID(MAX(CONCAT(LPAD(A.date, 10, '0'), LPAD(A.time, 10, '0'), LPAD(A.auxShort4, 10, '0'))), 21, 10) * 1 AS empno
 FROM
-  sqldados.awnfrh      AS A
-    INNER JOIN T_CHAVE AS C
-               ON C.loja = A.storenoNfr AND C.pdv = A.pdvnoNfr AND C.transacao = A.xanoNfr
+  sqldados.awnfrh             AS A
+    INNER JOIN T_CHAVE        AS T
+               ON T.loja = A.storenoNfr AND T.pdv = A.pdvnoNfr AND T.transacao = A.xanoNfr
+    INNER JOIN sqldados.awnfr AS C
+               USING (storeno, cargano, storenoNfr, pdvnoNfr, xanoNfr)
+WHERE A.status IN (1, 13)
+  AND A.auxShort4 > 0
 GROUP BY loja, pdv, transacao;
 
 DROP TEMPORARY TABLE IF EXISTS T_PEDIDO_FATURA;
@@ -288,24 +293,24 @@ SELECT loja,
        IFNULL(N.impresso, 0)                                                   AS impresso,
        CAST(IF(IFNULL(N.dataImpressao, 0) = 0, NULL, N.dataImpressao) AS date) AS dataImpressao,
        SEC_TO_TIME(N.horaImpessao)                                             AS horaImpessao,
-       M.noMotorista                                                           AS noMotorista,
+       M.empno                                                                 AS noMotorista,
        IFNULL(E.sname, '')                                                     AS nomeMotorista,
        N.userSeparacao                                                         AS userSeparacao,
        US.login                                                                AS nomeSeparacao
 FROM
-  T_NOTA                    AS N
-    LEFT JOIN T_DEP_ENTREGA AS F
+  T_NOTA                     AS N
+    LEFT JOIN T_DEP_ENTREGA  AS F
               ON F.storeno_venda = N.loja AND F.pdvno_venda = N.pdv AND F.xano_venda = N.transacao
-    LEFT JOIN T_TIPO        AS T
+    LEFT JOIN T_TIPO         AS T
               USING (loja, pdv, transacao)
-    LEFT JOIN T_CARD        AS C
+    LEFT JOIN T_CARD         AS C
               USING (loja, pdv, transacao)
-    LEFT JOIN T_DUP         AS D
+    LEFT JOIN T_DUP          AS D
               USING (loja, pdv, transacao)
-    LEFT JOIN T_MOTORISTA   AS M
+    LEFT JOIN T_CARGA        AS M
               USING (loja, pdv, transacao)
-    LEFT JOIN sqldados.emp  AS E
-              ON E.no = M.noMotorista
-    LEFT JOIN sqldados.users  AS US
+    LEFT JOIN sqldados.emp   AS E
+              ON E.no = M.empno
+    LEFT JOIN sqldados.users AS US
               ON US.no = N.userSeparacao
 
