@@ -17,9 +17,7 @@ import com.vaadin.flow.component.grid.Grid
 import com.vaadin.flow.component.icon.VaadinIcon
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout
 import com.vaadin.flow.component.select.Select
-import com.vaadin.flow.component.textfield.IntegerField
 import com.vaadin.flow.component.textfield.TextField
-import com.vaadin.flow.component.textfield.TextFieldVariant
 import com.vaadin.flow.data.value.ValueChangeMode
 import java.time.LocalDate
 
@@ -30,7 +28,6 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
   private lateinit var cmbImpressao: Select<EImpressao>
   private lateinit var cmbSeparado: Select<ESeparado>
   private lateinit var edtPesquisa: TextField
-  private lateinit var edtPdv: IntegerField
   private lateinit var edtDataInicial: DatePicker
   private lateinit var edtDataFinal: DatePicker
   private var dlgProduto: DlgProdutosEntFut? = null
@@ -105,14 +102,6 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
       this.setItemLabelGenerator {
         it.descricao
       }
-      addValueChangeListener {
-        viewModel.updateView()
-      }
-    }
-    edtPdv = integerField("PDV") {
-      this.width = "3rem"
-      this.addThemeVariants(TextFieldVariant.LUMO_ALIGN_RIGHT)
-      valueChangeMode = ValueChangeMode.LAZY
       addValueChangeListener {
         viewModel.updateView()
       }
@@ -207,7 +196,7 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
   override fun filtro(): FiltroNotaVendaRef {
     return FiltroNotaVendaRef(
       loja = cmbLoja.value?.no ?: 0,
-      pdv = edtPdv.value ?: 0,
+      pdv = 0,
       pesquisa = edtPesquisa.value ?: "",
       dataInicial = edtDataInicial.value,
       dataFinal = edtDataFinal.value,

@@ -19,6 +19,7 @@ SELECT N.storeno                                                AS loja,
        M.sname                                                  AS nomeMetodo,
        M.mult / 10000                                           AS mult,
        N.eordno                                                 AS pedido,
+       CAST(O.date AS date)                                     AS dataPedido,
        CAST(N.issuedate AS DATE)                                AS data,
        N.nfno                                                   AS nfno,
        N.nfse                                                   AS nfse,
@@ -88,6 +89,8 @@ FROM
                ON (AD.routeno = RT.no)
     LEFT JOIN  sqldados.area      AS AR
                ON (AR.no = RT.areano)
+    LEFT JOIN  sqldados.eord      AS O
+               ON O.storeno = N.storeno AND O.ordno = N.eordno
 WHERE (N.storeno IN (2, 3, 4, 5, 8))
   AND (N.storeno = :loja OR :loja = 0)
   AND (N.pdvno = :pdv OR :pdv = 0)
@@ -248,6 +251,7 @@ SELECT loja,
        nomeMetodo,
        mult,
        pedido,
+       dataPedido,
        data,
        nota,
        tipoNf,

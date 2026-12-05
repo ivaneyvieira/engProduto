@@ -2,7 +2,7 @@ package br.com.astrosoft.produto.viewmodel.vendaRef
 
 import br.com.astrosoft.framework.viewmodel.ITabView
 import br.com.astrosoft.produto.model.beans.*
-import br.com.astrosoft.produto.model.planilha.PlanilhaVendasRef
+import br.com.astrosoft.produto.model.planilha.PlanilhaVendasEntFut
 import br.com.astrosoft.produto.model.report.ReportRomaneio
 import br.com.astrosoft.produto.model.report.ReportVendaRef
 
@@ -39,8 +39,8 @@ class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
       }
     }.filter {
       when (filtro.separado) {
-        ESeparado.SIM  -> it.nomeSeparacao.isNullOrBlank().not()
-        ESeparado.NAO -> it.nomeSeparacao.isNullOrBlank()
+        ESeparado.SIM   -> it.nomeSeparacao.isNullOrBlank().not()
+        ESeparado.NAO   -> it.nomeSeparacao.isNullOrBlank()
         ESeparado.TODOS -> true
       }
     }.toList()
@@ -48,7 +48,10 @@ class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
   }
   
   fun geraPlanilha(vendas: List<NotaVendaRef>): ByteArray {
-    val planilha = PlanilhaVendasRef()
+    val planilha = PlanilhaVendasEntFut()
+    vendas.forEachIndexed { index, nota ->
+      nota.item = index + 1
+    }
     return planilha.write(vendas)
   }
   

@@ -10,6 +10,7 @@ class NotaVendaRef(
     var pdv: Int?,
     var transacao: Int?,
     var pedido: Int?,
+    var dataPedido: LocalDate?,
     var numMetodo: Int?,
     var nomeMetodo: String?,
     var mult: Double?,
@@ -53,6 +54,8 @@ class NotaVendaRef(
     var userSeparacao: Int?,
     var nomeSeparacao: String?,
 ) {
+  var item: Int? = null
+  
   val impressoSN
     get() = if (impresso == true) "S" else "N"
   
