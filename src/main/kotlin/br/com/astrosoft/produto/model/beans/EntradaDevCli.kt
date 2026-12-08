@@ -1,7 +1,7 @@
 package br.com.astrosoft.produto.model.beans
 
-import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.util.rpad
+import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.produto.model.saci
 import java.time.LocalDate
 
@@ -208,8 +208,12 @@ class EntradaDevCli(
   
   fun isReembolso(): Boolean {
     return remarks?.contains("EST CARTAO", ignoreCase = true) == true || remarks?.contains(
-      "EST BOLETO", ignoreCase = true
-    ) == true || remarks?.contains("REEMBOLSO", ignoreCase = true) == true || remarks?.contains(
+      "EST BOLETO",
+      ignoreCase = true
+    ) == true || remarks?.contains("EST TRANSF", ignoreCase = true) == true || remarks?.contains(
+      "REEMBOLSO",
+      ignoreCase = true
+    ) == true || remarks?.contains(
       "GARANTIA", ignoreCase = true
     ) == true || remarks?.contains("EST DEP", ignoreCase = true) == true
   }

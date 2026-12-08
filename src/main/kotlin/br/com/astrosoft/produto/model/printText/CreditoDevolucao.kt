@@ -1,8 +1,8 @@
 package br.com.astrosoft.produto.model.printText
 
-import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.model.printText.PrintText
 import br.com.astrosoft.framework.util.format
+import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.produto.model.beans.CreditoCliente
 import br.com.astrosoft.produto.model.beans.EntradaDevCliPro
 
@@ -52,6 +52,10 @@ class CreditoDevolucao(val nota: CreditoCliente, val autorizacao: String = "") :
       
       tipo.contains("EST BOLETO") -> {
         writeln("Vale Credito: ESTORNO BOLETO", negrito = true, center = true, expand = true)
+      }
+      
+      tipo.contains("EST TRANSF") -> {
+        writeln("Vale Credito: ESTORNO TRANSF", negrito = true, center = true, expand = true)
       }
       
       tipo.contains("EST DEP")    -> {

@@ -53,6 +53,10 @@ class ValeTrocaDevolucao(val nota: EntradaDevCli) : PrintText<EntradaDevCliPro>(
         writeln("Vale Credito: ESTORNO BOLETO", negrito = true, expand = true)
       }
       
+      nota.tipoObs.contains("EST TRANSF") -> {
+        writeln("Vale Credito: ESTORNO TRANSF", negrito = true, expand = true)
+      }
+      
       nota.tipoObs.contains("EST DEP")    -> {
         writeln("Vale Credito: ESTORNO DE DEPOSITO", negrito = true, expand = true)
       }

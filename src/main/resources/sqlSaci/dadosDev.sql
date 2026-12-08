@@ -38,8 +38,8 @@ SELECT I.invno                                                                  
        D.tipoDev                                                                                          AS tipoDev,
        D.nfEntRet                                                                                         AS nfEntRet,
        D.impressora                                                                                       AS impressora,
-       IF(I.remarks LIKE '%EST CARTAO%' OR I.remarks LIKE '%EST BOLETO%' OR I.remarks LIKE '%EST DEP%' OR
-          I.remarks LIKE '%REEMBOLSO%', 'S', 'N')                                                         AS estorno
+       IF(I.remarks LIKE '%EST CARTAO%' OR I.remarks LIKE '%EST BOLETO%' OR I.remarks LIKE '%EST TRANSF%' OR
+          I.remarks LIKE '%EST DEP%' OR I.remarks LIKE '%REEMBOLSO%', 'S', 'N')                           AS estorno
 FROM
   sqldados.inv                   AS I
     INNER JOIN sqldados.vend     AS V

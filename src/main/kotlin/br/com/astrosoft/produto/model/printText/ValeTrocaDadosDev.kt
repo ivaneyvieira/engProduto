@@ -58,6 +58,10 @@ class ValeTrocaDadosDev(val nota: DadosDev) : PrintText<DadosDevProduto>() {
         writeln("Credito: ESTORNO BOLETO", negrito = true, expand = true)
       }
       
+      obsTipo.contains("EST TRANSF") -> {
+        writeln("Credito: ESTORNO TRANSF", negrito = true, expand = true)
+      }
+      
       obsTipo.contains("EST DEP")    -> {
         writeln("Credito: ESTORNO DE DEPOSITO", negrito = true, expand = true)
       }

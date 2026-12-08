@@ -53,6 +53,10 @@ class ValeTrocaAutoriza(val nota: EntradaDevCli, val autorizacao: String = "") :
         writeln("Vale Credito: ESTORNO BOLETO", negrito = true, center = true, expand = true)
       }
       
+      nota.tipoObs.contains("EST TRANSF") -> {
+        writeln("Vale Credito: ESTORNO TRANSF", negrito = true, center = true, expand = true)
+      }
+      
       nota.tipoObs.contains("EST DEP")    -> {
         writeln("Vale Credito: ESTORNO DE DEPOSITO", negrito = true, center = true, expand = true)
       }

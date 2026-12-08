@@ -142,8 +142,8 @@ SELECT I.invno                                                                  
        U.cliente                                                                                                AS clienteVenda,
        U.clienteNome                                                                                            AS clienteNome,
        U.nfValor                                                                                                AS nfValorVenda,
-       IF(I.remarks LIKE '%EST CARTAO%' OR I.remarks LIKE '%EST BOLETO%' OR I.remarks LIKE '%EST DEP%' OR
-          I.remarks LIKE '%REEMBOLSO%', 'S',
+       IF(I.remarks LIKE '%EST CARTAO%' OR I.remarks LIKE '%EST BOLETO%' OR I.remarks LIKE '%EST TRANSF%' OR
+          I.remarks LIKE '%EST DEP%' OR I.remarks LIKE '%REEMBOLSO%', 'S',
           'N')                                                                                                  AS estorno,
        R.pdvReembolso                                                                                           AS pdvReembolso,
        obsNI                                                                                                    AS obsNI,
