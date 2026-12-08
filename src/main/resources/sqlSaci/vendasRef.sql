@@ -99,11 +99,7 @@ WHERE (N.storeno IN (2, 3, 4, 5, 8))
   AND N.tipo IN (0, 4)
   AND N.status <> 1
 GROUP BY N.storeno, N.pdvno, N.xano, IF(N.xatype = 999, V.xatype, N.xatype)
-HAVING (@PESQUISA = '' OR pedido = @PESQUISA_INT OR pdv = @PESQUISA_INT OR nota LIKE @PESQUISA_START OR
-        tipoNf LIKE @PESQUISA_LIKE OR tipoPgto LIKE @PESQUISA_LIKE OR cliente LIKE @PESQUISA_INT OR
-        UPPER(obs) REGEXP CONCAT('NI[^0-9A-Z]*', @PESQUISA_INT) OR nomeCliente LIKE @PESQUISA_LIKE OR
-        vendedor LIKE @PESQUISA_LIKE OR transacao = @PESQUISA_INT OR M.sname REGEXP @PESQUISA_REGEXP)
-   AND (tipoNf = :tipoNF OR :tipoNF = '');
+HAVING (tipoNf = :tipoNF OR :tipoNF = '');
 
 DROP TEMPORARY TABLE IF EXISTS T_CHAVE;
 CREATE TEMPORARY TABLE T_CHAVE
@@ -317,4 +313,7 @@ FROM
               ON E.no = M.empno
     LEFT JOIN sqldados.users AS US
               ON US.no = N.userSeparacao
-
+HAVING (@PESQUISA = '' OR pedido = @PESQUISA_INT OR pdv = @PESQUISA_INT OR nota LIKE @PESQUISA_START OR
+        tipoNf LIKE @PESQUISA_LIKE OR tipoPgto LIKE @PESQUISA_LIKE OR cliente LIKE @PESQUISA_INT OR
+        UPPER(obs) REGEXP CONCAT('NI[^0-9A-Z]*', @PESQUISA_INT) OR nomeCliente LIKE @PESQUISA_LIKE OR
+        vendedor LIKE @PESQUISA_LIKE OR transacao = @PESQUISA_INT OR nomeMotorista LIKE @PESQUISA_LIKE)

@@ -1,6 +1,13 @@
 package br.com.astrosoft.produto.model.beans
 
-data class NotaVendaRefEntrega(val noMotorista: Int, val nomeMotorista: String, val quantidade: Int, val valor: Double)
+data class NotaVendaRefEntrega(val noMotorista: Int, val nomeMotorista: String, val quantidade: Int, val valor: Double){
+  val porcentagemValor
+    get() = valor * 0.0004
+  val porcentagemQuantidade
+    get() = quantidade * 0.4
+  val total
+    get() = porcentagemValor + porcentagemQuantidade
+}
 
 fun List<NotaVendaRef>.entregas(): List<NotaVendaRefEntrega> {
   return this.groupBy { it.noMotorista }.mapNotNull {

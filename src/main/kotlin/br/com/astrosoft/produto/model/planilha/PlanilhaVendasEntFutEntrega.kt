@@ -8,5 +8,8 @@ class PlanilhaVendasEntFutEntrega : Planilha<NotaVendaRefEntrega>("Entrega") {
     columnSheet(NotaVendaRefEntrega::nomeMotorista, header = "Motorista")
     columnSheet(NotaVendaRefEntrega::quantidade, header = "Quant")
     columnSheet(NotaVendaRefEntrega::valor, header = "Valor")
+    columnSheet(NotaVendaRefEntrega::porcentagemValor, header = "% Por Valor")
+    columnSheet(NotaVendaRefEntrega::porcentagemQuantidade, header = "% Por Ent")
+    columnSheet(NotaVendaRefEntrega::total, header = "R$ Total")
   }
 }
