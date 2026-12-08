@@ -10,7 +10,7 @@ import br.com.astrosoft.produto.view.estoqueCD.FormLoginForn
 import br.com.astrosoft.produto.viewmodel.vendaRef.ITabEntFut
 import br.com.astrosoft.produto.viewmodel.vendaRef.TabEntFutViewModel
 import com.github.mvysny.karibudsl.v10.*
-import com.github.mvysny.kaributools.fetchAll
+import com.github.mvysny.kaributools.getColumnBy
 import com.vaadin.flow.component.Html
 import com.vaadin.flow.component.datepicker.DatePicker
 import com.vaadin.flow.component.grid.Grid
@@ -130,13 +130,6 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
       }
     }
     
-    button("Relatório") {
-      icon = VaadinIcon.PRINT.create()
-      onClick {
-        viewModel.imprimeRelatorio()
-      }
-    }
-    
     this.buttonPlanilha("Planilha", VaadinIcon.FILE_TABLE.create(), "vendas") {
       val vendas = itensSelecionados()
       viewModel.geraPlanilha(vendas)
@@ -178,7 +171,7 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
     columnGrid(NotaVendaRef::dataEntrega, header = "Data", width = null) {
       this.setFooter(Html("<b><font size=4>Total</font></b>"))
     }
-    val valorCol = columnGrid(NotaVendaRef::valor, header = "Valor NF")
+    columnGrid(NotaVendaRef::valor, header = "Valor NF")
     columnGrid(NotaVendaRef::nomeMotorista, header = "Motorista")
     columnGrid(NotaVendaRef::cliente, header = "Cód Cli")
     columnGrid(NotaVendaRef::nomeCliente, header = "Nome Cliente").expand()
@@ -186,16 +179,6 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
     columnGrid(NotaVendaRef::transacao, header = "Transação")
     columnGrid(NotaVendaRef::nomeMetodo, header = "Nome Met")
     columnGrid(NotaVendaRef::tipoPgto, header = "Tipo Pgto")
-    
-    this.dataProvider.addDataProviderListener {
-      val list = it.source.fetchAll()
-      val totalValor = list.groupBy { nota ->
-        "${nota.loja} ${nota.pdv} ${nota.transacao}"
-      }.values.sumOf { t ->
-        t.firstOrNull()?.valor ?: 0.0
-      }
-      valorCol.setFooter(Html("<b><font size=4>${totalValor.format()}</font></b>")) //valorTipoCol.setFooter(Html("<b><font size=4>${totalValorTipo.format()}</font></b>"))
-    }
   }
   
   override fun filtro(): FiltroNotaVendaRef {
@@ -215,6 +198,13 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
   
   override fun updateNotas(notas: List<NotaVendaRef>) {
     this.updateGrid(notas)
+    val totalValor = notas.groupBy { nota ->
+      "${nota.loja} ${nota.pdv} ${nota.transacao}"
+    }.values.sumOf { t ->
+      t.firstOrNull()?.valor ?: 0.0
+    }
+    val valorCol = gridPanel.getColumnBy(NotaVendaRef::valor)
+    valorCol.setFooter(Html("<b><font size=4>${totalValor.format()}</font></b>"))
   }
   
   override fun itensNotasSelecionados(): List<NotaVendaRef> {

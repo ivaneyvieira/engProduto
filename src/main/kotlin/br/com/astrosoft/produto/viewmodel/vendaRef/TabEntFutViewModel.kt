@@ -5,7 +5,6 @@ import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaVendasEntFut
 import br.com.astrosoft.produto.model.planilha.PlanilhaVendasEntFutEntrega
 import br.com.astrosoft.produto.model.report.ReportRomaneio
-import br.com.astrosoft.produto.model.report.ReportVendaRef
 
 class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
   fun findLoja(storeno: Int): Loja? {
@@ -71,13 +70,6 @@ class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
       it.marcaImpressao(true)
     }
     updateView()
-  }
-  
-  fun imprimeRelatorio() {
-    val notas = subView.itensNotasSelecionados()
-    val report = ReportVendaRef()
-    val file = report.processaRelatorio(notas)
-    viewModel.view.showReport(chave = "Vendas${System.nanoTime()}", report = file)
   }
   
   fun formAssinaSeparacao(notaUnica: NotaVendaRef) = viewModel.exec {
