@@ -3,6 +3,7 @@ package br.com.astrosoft.produto.viewmodel.vendaRef
 import br.com.astrosoft.framework.viewmodel.ITabView
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaVendasEntFut
+import br.com.astrosoft.produto.model.planilha.PlanilhaVendasEntFutEntrega
 import br.com.astrosoft.produto.model.report.ReportRomaneio
 import br.com.astrosoft.produto.model.report.ReportVendaRef
 
@@ -53,6 +54,13 @@ class TabEntFutViewModel(val viewModel: VendaRefViewModel) {
       nota.item = index + 1
     }
     return planilha.write(vendas)
+  }
+  
+  fun geraPlanilhaEntrega(vendas: List<NotaVendaRef>): ByteArray {
+    val entregas = vendas.entregas().sortedBy { it.nomeMotorista }
+    val planilha = PlanilhaVendasEntFutEntrega()
+    
+    return planilha.write(entregas)
   }
   
   fun imprimeRomaneio() {

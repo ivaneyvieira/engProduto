@@ -141,6 +141,11 @@ class TabEntFut(val viewModel: TabEntFutViewModel) : TabPanelGrid<NotaVendaRef>(
       val vendas = itensSelecionados()
       viewModel.geraPlanilha(vendas)
     }
+    
+    this.buttonPlanilha("Entregas", VaadinIcon.FILE_TABLE.create(), "entregas") {
+      val vendas = itensSelecionados()
+      viewModel.geraPlanilhaEntrega(vendas)
+    }
   }
   
   override fun Grid<NotaVendaRef>.gridPanel() {
