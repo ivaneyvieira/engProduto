@@ -54,6 +54,8 @@ class NotaVendaRef(
     var userSeparacao: Int?,
     var nomeSeparacao: String?,
 ) {
+  val codigoNome
+    get() = "$cliente-$nomeCliente"
   var item: Int? = null
   
   val impressoSN

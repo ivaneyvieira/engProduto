@@ -141,7 +141,7 @@ class ReportRomaneio(val nota: NotaVendaRef) {
         text("VENDEDOR: ${nota.vendedor?.replace(" +".toRegex(), " ") ?: ""}", LEFT)
       }
       horizontalList {
-        text("CLIENTE: ${nota.cliente}       ${nota.endereco}   ${this@ReportRomaneio.nota.bairro}", LEFT)
+        text("CLIENTE: ${nota.codigoNome}       ${nota.endereco}   ${this@ReportRomaneio.nota.bairro}", LEFT)
       }
     }
   }
