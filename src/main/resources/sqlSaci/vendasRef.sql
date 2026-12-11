@@ -58,7 +58,7 @@ SELECT N.storeno                                                                
        RPAD(AD.nei, 25, ' ')                                                                           AS bairroEntrega,
        IFNULL(IF(AD.city = 'TIMON', 'TIMON', AR.name), '')                                             AS area,
        IFNULL(RT.name, '')                                                                             AS rota,
-       CAST(IF(C.add1 LIKE CONCAT('%', C.number1), AD.addr, CONCAT(C.add1, ' ', C.number1)) AS CHAR)   AS endereco,
+       CAST(IF(C.add1 LIKE CONCAT('%', C.number1), C.add1, CONCAT(C.add1, ' ', C.number1)) AS CHAR)    AS endereco,
        C.nei1                                                                                          AS bairro,
        V.impresso                                                                                      AS impresso,
        V.userSeparacao                                                                                 AS userSeparacao,
