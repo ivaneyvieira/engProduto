@@ -36,8 +36,8 @@ import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.pr
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoTributacao
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoTypeno
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoVendno
-import br.com.astrosoft.produto.viewmodel.precificacao.ITabPrecificacaoViewModel
-import br.com.astrosoft.produto.viewmodel.precificacao.TabPrecificacaoViewModel
+import br.com.astrosoft.produto.viewmodel.precificacao.ITabCalculadoraViewModel
+import br.com.astrosoft.produto.viewmodel.precificacao.TabCalculadoraViewModel
 import com.github.mvysny.karibudsl.v10.*
 import com.vaadin.flow.component.HasComponents
 import com.vaadin.flow.component.button.ButtonVariant
@@ -54,8 +54,8 @@ import java.io.ByteArrayInputStream
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-class TabCalculadora(val viewModel: TabPrecificacaoViewModel) : TabPanelGrid<Precificacao>(Precificacao::class),
-    ITabPrecificacaoViewModel {
+class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Precificacao>(Precificacao::class),
+    ITabCalculadoraViewModel {
   private lateinit var edtCodigo: IntegerField
   private lateinit var edtListVend: TextField
   private lateinit var edtType: TextField
