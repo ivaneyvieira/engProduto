@@ -5,6 +5,7 @@ import br.com.astrosoft.framework.viewmodel.ViewModel
 
 class PrecificacaoViewModel(view: IPrecificacaoView) : ViewModel<IPrecificacaoView>(view) {
   val tabPrecificacaoViewModel = TabPrecificacaoViewModel(this)
+  val tabCalculadoraViewModel = TabCalculadoraViewModel(this)
   val tabPrecificacaoDadosViewModel = TabPrecificacaoDadosViewModel(this)
   val tabPrecificacaoEntradaViewModel = TabPrecificacaoEntradaViewModel(this)
   val tabPrecificacaoEntradaMaViewModel = TabPrecificacaoEntradaMaViewModel(this)
@@ -13,6 +14,7 @@ class PrecificacaoViewModel(view: IPrecificacaoView) : ViewModel<IPrecificacaoVi
   
   override fun listTab() = listOf(
     view.tabPrecificacaoViewModel,
+    view.tabCalculadoraViewModel,
     view.tabPrecificacaoDadosViewModel,
     view.tabPrecificacaoEntradaViewModel,
     view.tabPrecificacaoSaidaViewModel,
@@ -23,6 +25,7 @@ class PrecificacaoViewModel(view: IPrecificacaoView) : ViewModel<IPrecificacaoVi
 
 interface IPrecificacaoView : IView {
   val tabPrecificacaoViewModel: ITabPrecificacaoViewModel
+  val tabCalculadoraViewModel: ITabCalculadoraViewModel
   val tabPrecificacaoEntradaViewModel: ITabPrecificacaoViewModel
   val tabPrecificacaoEntradaMaViewModel: ITabPrecificacaoViewModel
   val tabPrecificacaoSaidaViewModel: ITabPrecificacaoViewModel

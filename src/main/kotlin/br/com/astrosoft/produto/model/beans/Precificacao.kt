@@ -125,6 +125,10 @@ class Precificacao {
       return saci.listaPrecificacao(filtro)
     }
     
+    fun findAllCalculadora(filtro: FiltroPrecificacao): List<Precificacao> {
+      return saci.listaPrecificacaoCalculadora(filtro)
+    }
+    
     fun updateItens(list: List<Precificacao>, bean: BeanForm) {
       saci.saveListPrecificacao(list, bean)
     }

@@ -2384,6 +2384,26 @@ class QuerySaci : QueryDB(database) {
     }
   }
   
+  fun listaPrecificacaoCalculadora(filtro: FiltroPrecificacao): List<Precificacao> {
+    val sql = "/sqlSaci/selectPrecificacaoCalculadora.sql"
+    
+    val listVend = filtro.listVend.joinToString(separator = ",")
+    
+    return query(sql, Precificacao::class) {
+      addOptionalParameter("loja", filtro.loja)
+      addOptionalParameter("codigo", filtro.codigo)
+      addOptionalParameter("listVend", listVend)
+      addOptionalParameter("tributacao", filtro.tributacao)
+      addOptionalParameter("mva", filtro.mva)
+      addOptionalParameter("typeno", filtro.typeno)
+      addOptionalParameter("clno", filtro.clno)
+      addOptionalParameter("marca", filtro.marcaPonto.codigo)
+      addOptionalParameter("query", filtro.query)
+      addOptionalParameter("ultnota", filtro.ultnota.let { if (it) "S" else "N" })
+      
+    }
+  }
+  
   fun savePrecificacao(prp: Precificacao) {
     val sql = "/sqlSaci/updatePrecificacao.sql"
     script(sql) {

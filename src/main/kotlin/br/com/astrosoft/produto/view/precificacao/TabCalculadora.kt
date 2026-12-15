@@ -137,7 +137,7 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
         if (itens.isEmpty()) {
           DialogHelper.showError("Nenhum item selecionado")
         } else {
-          val dialog = DialogPrecificacao(
+          val dialog = DialogCalculadora(
             viewModel = viewModel, bean = BeanForm(), cardEntrada = true, cardSaida = true
           )
           dialog.open()
@@ -221,11 +221,11 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
   
   override fun isAuthorized(): Boolean {
     val user = AppConfig.userLogin() as? UserSaci ?: return false
-    return user.precificacaoPrecificacao
+    return user.precificacaoCalculadora
   }
   
   override val label: String
-    get() = "Precificação"
+    get() = "Calculadora"
   
   override fun updateComponent() {
     viewModel.updateView()

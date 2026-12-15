@@ -19,6 +19,7 @@ class TabPrecificacaoUsrViewModel(val viewModel: PrecificacaoViewModel) : TabUsr
   
   override fun UserSaci.update(usuario: UserSaci) {
     this.precificacaoPrecificacao = usuario.precificacaoPrecificacao
+    this.precificacaoCalculadora = usuario.precificacaoCalculadora
     this.precificacaoEntrada = usuario.precificacaoEntrada
     this.precificacaoSaida = usuario.precificacaoSaida
     this.precificacaoEntradaMa = usuario.precificacaoEntradaMa

@@ -18,6 +18,7 @@ import jakarta.annotation.security.PermitAll
 class PrecificacaoView : ViewLayout<PrecificacaoViewModel>(), IPrecificacaoView {
   override val viewModel = PrecificacaoViewModel(this)
   override val tabPrecificacaoViewModel = TabPrecificacao(viewModel.tabPrecificacaoViewModel)
+  override val tabCalculadoraViewModel = TabCalculadora(viewModel.tabCalculadoraViewModel)
   override val tabPrecificacaoEntradaViewModel = TabPrecificacaoEntrada(viewModel.tabPrecificacaoEntradaViewModel)
   override val tabPrecificacaoEntradaMaViewModel = TabPrecificacaoEntradaMa(viewModel.tabPrecificacaoEntradaMaViewModel)
   override val tabPrecificacaoSaidaViewModel = TabPrecificacaoSaida(viewModel.tabPrecificacaoSaidaViewModel)

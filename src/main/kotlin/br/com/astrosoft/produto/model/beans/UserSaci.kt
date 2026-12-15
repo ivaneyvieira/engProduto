@@ -228,6 +228,7 @@ class UserSaci : IUser {
   var reposicaoEdt by DelegateAuthorized4(189)
   var tabEntFut by DelegateAuthorized4(190)
   var produtoGrade by DelegateAuthorized4(191)
+  var precificacaoCalculadora by DelegateAuthorized4(192)
   
   //Locais
   private var localEstoque: String?
@@ -691,13 +692,15 @@ class UserSaci : IUser {
     }
   
   var precificacao
-    get() = precificacaoPrecificacao || precificacaoEntrada || precificacaoEntradaMa || precificacaoSaida || precificacaoDados || admin
+    get() = precificacaoPrecificacao || precificacaoEntrada || precificacaoEntradaMa || precificacaoSaida ||
+        precificacaoDados || precificacaoCalculadora || admin
     set(value) {
       precificacaoPrecificacao = value
       precificacaoEntrada = value
       precificacaoEntradaMa = value
       precificacaoSaida = value
       precificacaoDados = value
+      precificacaoCalculadora = value
     }
   
   val notaEntrada
