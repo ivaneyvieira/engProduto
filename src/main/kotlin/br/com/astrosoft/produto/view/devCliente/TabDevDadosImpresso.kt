@@ -115,7 +115,7 @@ class TabDevDadosImpresso(val viewModel: TabDevDadosImpressoViewModel) : TabPane
     }
     columnGrid(DadosDev::nfVenda, header = "NFVenda")
     columnGrid(DadosDev::dataVenda, header = "Data", width = null)
-    columnGrid(DadosDev::vendedorCompleto, header = "Cliente")
+    columnGrid(DadosDev::vendedorCompleto, header = "Vendedor")
     columnGrid(DadosDev::custnoVend, header = "Cliente")
     columnGrid(DadosDev::codCliente, header = "For")
     columnGrid(DadosDev::nomeCliente, header = "Nome")

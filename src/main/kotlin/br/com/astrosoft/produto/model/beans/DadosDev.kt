@@ -29,6 +29,7 @@ class DadosDev(
     var custnoObs: Int?,
     var nomeClienteObs: String?,
     var vendedor: String?,
+    var loginVendedor: String?,
     var custnoVend: Int?,
     var nomeVend: String?,
     var notaEntrega: String?,
@@ -48,7 +49,8 @@ class DadosDev(
     var tipoPgto: String,
 ) {
   val vendedorCompleto: String
-    get() = "${empno ?: ""} - ${vendedor ?: ""}"
+    get() = "${empno ?: ""} - ${loginVendedor ?: ""}"
+  
   val fezTrocaCol
     get() = if (fezTroca == "S") "Sim" else "Não"
   
@@ -208,6 +210,7 @@ private fun List<DadosDevProduto>.toDadosDev(): List<DadosDev> {
       xano = nota.xano,
       nfTipo = nota.nfTipo,
       vendedor = nota.vendedor,
+      loginVendedor = nota.loginVendedor,
       notaEntrega = nota.notaEntrega,
       userSolicitacao = nota.userSolicitacao,
       loginSolicitacao = nota.loginSolicitacao,

@@ -34,6 +34,7 @@ data class DadosDevProduto(
     var custnoObs: Int? = null,
     var nomeClienteObs: String? = null,
     var vendedor: String? = null,
+    var loginVendedor: String? = null,
     var custnoVend: Int?,
     var nomeVend: String?,
     var notaEntrega: String? = null,
