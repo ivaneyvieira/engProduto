@@ -78,5 +78,4 @@ FROM
               USING (storeno, empno)
     LEFT JOIN sqldados.emp AS E
               ON E.no = M.empno
-WHERE LENGTH(cpf) = 14
 ORDER BY storeno, empno
