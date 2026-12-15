@@ -1,9 +1,8 @@
 package br.com.astrosoft.produto.viewmodel.vendaRef
 
 import br.com.astrosoft.framework.viewmodel.ITabView
-import br.com.astrosoft.produto.model.beans.FiltroNotaVendaRef
-import br.com.astrosoft.produto.model.beans.Loja
-import br.com.astrosoft.produto.model.beans.NotaVendaRef
+import br.com.astrosoft.produto.model.beans.*
+import br.com.astrosoft.produto.model.planilha.PlanilhaDesempenhoVendedor
 import br.com.astrosoft.produto.model.planilha.PlanilhaVendasRef
 import br.com.astrosoft.produto.model.report.ReportVendaRef
 
@@ -26,6 +25,16 @@ class TabVendaRefViewModel(val viewModel: VendaRefViewModel) {
   fun geraPlanilha(vendas: List<NotaVendaRef>): ByteArray {
     val planilha = PlanilhaVendasRef()
     return planilha.write(vendas)
+  }
+  
+  fun geraPlanilhaDesempenho(): ByteArray {
+    val filtro = subView.filtro()
+    val filtroDesempenhoVendedor = FiltroDesempenhoVendedor(
+      dataInicial = filtro.dataInicial, dataFinal = filtro.dataFinal
+    )
+    val desempenho = DesempenhoVendedor.findAll(filtroDesempenhoVendedor)
+    val planilha = PlanilhaDesempenhoVendedor()
+    return planilha.write(desempenho)
   }
   
   fun imprimeRelatorio() {

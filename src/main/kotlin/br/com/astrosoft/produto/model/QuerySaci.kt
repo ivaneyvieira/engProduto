@@ -1120,6 +1120,14 @@ class QuerySaci : QueryDB(database) {
     }
   }
   
+  fun findDesempenhoVendedor(filtro: FiltroDesempenhoVendedor): List<DesempenhoVendedor> {
+    val sql = "/sqlSaci/desempenhoVendedor.sql"
+    return query(sql, DesempenhoVendedor::class) {
+      addOptionalParameter("dtIncial", filtro.dataInicial.toSaciDate())
+      addOptionalParameter("dtFinal", filtro.dataFinal.toSaciDate())
+    }
+  }
+  
   fun findNotaVendaRef(filtro: FiltroNotaVendaRef): List<NotaVendaRef> {
     val sql = "/sqlSaci/vendasRef.sql"
     return query(sql, NotaVendaRef::class) {

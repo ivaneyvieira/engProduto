@@ -1,7 +1,7 @@
 package br.com.astrosoft.produto.view.vendaRef
 
-import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.util.format
+import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.view.vaadin.TabPanelGrid
 import br.com.astrosoft.framework.view.vaadin.buttonPlanilha
 import br.com.astrosoft.framework.view.vaadin.helper.*
@@ -23,7 +23,6 @@ import com.vaadin.flow.component.textfield.IntegerField
 import com.vaadin.flow.component.textfield.TextField
 import com.vaadin.flow.component.textfield.TextFieldVariant
 import com.vaadin.flow.data.value.ValueChangeMode
-import com.vaadin.flow.theme.Theme
 import java.time.LocalDate
 
 class TabVendaRef(val viewModel: TabVendaRefViewModel) : TabPanelGrid<NotaVendaRef>(NotaVendaRef::class), ITabVendaRef {
@@ -94,6 +93,9 @@ class TabVendaRef(val viewModel: TabVendaRefViewModel) : TabPanelGrid<NotaVendaR
     this.buttonPlanilha("Planilha", VaadinIcon.FILE_TABLE.create(), "vendas") {
       val vendas = itensSelecionados()
       viewModel.geraPlanilha(vendas)
+    }
+    this.buttonPlanilha("Desempenho", VaadinIcon.FILE_TABLE.create(), "desempenho") {
+      viewModel.geraPlanilhaDesempenho()
     }
   }
   
