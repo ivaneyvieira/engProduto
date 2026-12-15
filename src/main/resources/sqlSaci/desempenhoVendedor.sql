@@ -25,12 +25,13 @@ CREATE TEMPORARY TABLE T_DEV
 )
 SELECT storeno, auxShort4 AS empno, COUNT(DISTINCT invno) AS quantDev, SUM(grossamt / 100) AS valorDev
 FROM sqldados.inv AS X
-WHERE (issue_date >= :dtIncial OR :dtIncial = 0)
-  AND (issue_date <= :dtFinal OR :dtFinal = 0)
+WHERE (IF(type = 2, issue_date, IF(type = 10, date, 0)) >= :dtIncial OR :dtIncial = 0)
+  AND (IF(type = 2, issue_date, IF(type = 10, date, 0)) <= :dtFinal OR :dtFinal = 0)
   AND storeno IN (2, 3, 4, 5, 8)
   AND (storeno = :loja OR :loja = 0)
-  AND cfo IN (1202, 1411, 2202, 2411)
+  AND type IN (2, 10)
   AND X.bits & POW(2, 4) = 0
+  AND invno NOT IN ( SELECT nfNfno FROM sqldados.inv WHERE auxShort13 & POW(2, 15) != 0 )
 GROUP BY storeno, auxShort4;
 
 DROP TEMPORARY TABLE IF EXISTS T_CAD;

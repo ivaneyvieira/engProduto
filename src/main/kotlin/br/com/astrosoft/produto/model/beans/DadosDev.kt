@@ -47,6 +47,8 @@ class DadosDev(
     var tipoNf: String,
     var tipoPgto: String,
 ) {
+  val vendedorCompleto: String
+    get() = "${empno ?: ""} - ${vendedor ?: ""}"
   val fezTrocaCol
     get() = if (fezTroca == "S") "Sim" else "Não"
   
