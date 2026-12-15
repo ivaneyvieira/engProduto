@@ -37,9 +37,9 @@ open class TabCalculadoraViewModel(val viewModel: PrecificacaoViewModel) {
   }
   
   fun updatePrecificacao(bean: BeanForm) {
-    val list = subView.listSelected()
+    /*val list = subView.listSelected()
     Precificacao.updateItens(list, bean)
-    updateView()
+    updateView()*/
   }
 }
 
