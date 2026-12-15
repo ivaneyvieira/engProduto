@@ -8,13 +8,13 @@ CREATE TEMPORARY TABLE T_VENDAS
 SELECT storeno,
        empno,
        COUNT(DISTINCT xano, pdvno, storeno) AS quantVenda,
-       SUM((grossamt - discount) / 100)     AS valorVenda
+       SUM((grossamt) / 100)     AS valorVenda
 FROM sqldados.nf AS X
 WHERE (issuedate >= :dtIncial OR :dtIncial = 0)
   AND (issuedate <= :dtFinal OR :dtFinal = 0)
   AND storeno IN (2, 3, 4, 5, 8)
   AND (storeno = :loja OR :loja = 0)
-  AND cfo IN (5102, 5117, 5405, 6102, 6117, 6403, 5922, 6922)
+  AND X.tipo IN (0, 4)
   AND X.status <> 1
 GROUP BY storeno, empno;
 
