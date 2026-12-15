@@ -30,7 +30,7 @@ class TabVendaRefViewModel(val viewModel: VendaRefViewModel) {
   fun geraPlanilhaDesempenho(): ByteArray {
     val filtro = subView.filtro()
     val filtroDesempenhoVendedor = FiltroDesempenhoVendedor(
-      dataInicial = filtro.dataInicial, dataFinal = filtro.dataFinal
+      loja = filtro.loja, dataInicial = filtro.dataInicial, dataFinal = filtro.dataFinal
     )
     val desempenho = DesempenhoVendedor.findAll(filtroDesempenhoVendedor)
     val planilha = PlanilhaDesempenhoVendedor()

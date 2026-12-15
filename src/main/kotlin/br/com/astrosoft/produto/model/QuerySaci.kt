@@ -1125,6 +1125,7 @@ class QuerySaci : QueryDB(database) {
     return query(sql, DesempenhoVendedor::class) {
       addOptionalParameter("dtIncial", filtro.dataInicial.toSaciDate())
       addOptionalParameter("dtFinal", filtro.dataFinal.toSaciDate())
+      addOptionalParameter("loja", filtro.loja)
     }
   }
   

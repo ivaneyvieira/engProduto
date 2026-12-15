@@ -5,11 +5,15 @@ CREATE TEMPORARY TABLE T_VENDAS
 (
   PRIMARY KEY (storeno, empno)
 )
-SELECT storeno, empno, COUNT(DISTINCT xano) AS quantVenda, SUM((grossamt - discount) / 100) AS valorVenda
+SELECT storeno,
+       empno,
+       COUNT(DISTINCT xano, pdvno, storeno) AS quantVenda,
+       SUM((grossamt - discount) / 100)     AS valorVenda
 FROM sqldados.nf AS X
 WHERE (issuedate >= :dtIncial OR :dtIncial = 0)
   AND (issuedate <= :dtFinal OR :dtFinal = 0)
   AND storeno IN (2, 3, 4, 5, 8)
+  AND (storeno = :loja OR :loja = 0)
   AND cfo IN (5102, 5117, 5405, 6102, 6117, 6403, 5922, 6922)
   AND X.status <> 1
 GROUP BY storeno, empno;
@@ -24,6 +28,7 @@ FROM sqldados.inv AS X
 WHERE (issue_date >= :dtIncial OR :dtIncial = 0)
   AND (issue_date <= :dtFinal OR :dtFinal = 0)
   AND storeno IN (2, 3, 4, 5, 8)
+  AND (storeno = :loja OR :loja = 0)
   AND cfo IN (1202, 1411, 2202, 2411)
   AND X.bits & POW(2, 4) = 0
 GROUP BY storeno, auxShort4;
@@ -31,13 +36,14 @@ GROUP BY storeno, auxShort4;
 DROP TEMPORARY TABLE IF EXISTS T_CAD;
 CREATE TEMPORARY TABLE T_CAD
 (
-  PRIMARY KEY (storeno, empno)
+  INDEX (empno)
 )
 SELECT storeno, salesperson AS empno, COUNT(DISTINCT no) AS quantClientes
 FROM sqldados.custp
 WHERE (sincedt >= :dtIncial OR :dtIncial = 0)
   AND (sincedt <= :dtFinal OR :dtFinal = 0)
   AND storeno IN (2, 3, 4, 5, 8)
+  AND (storeno = :loja OR :loja = 0)
 GROUP BY storeno, salesperson;
 
 DROP TEMPORARY TABLE IF EXISTS T_MESTRE;

@@ -21,5 +21,5 @@ class DesempenhoVendedor {
 }
 
 data class FiltroDesempenhoVendedor(
-    val dataInicial: LocalDate?, val dataFinal: LocalDate?,
+    val loja: Int, val dataInicial: LocalDate?, val dataFinal: LocalDate?,
 )
