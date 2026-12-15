@@ -20,19 +20,19 @@ CREATE TEMPORARY TABLE T_CLI
   celular    VARCHAR(11),
   PRIMARY KEY (custno)
 )
-SELECT C.no                                       AS custno,
-       C.name                                     AS nome,
-       C.cpf_cgc                                  AS cpfCnpj,
-       IF(C.fjflag = 8, 'J', 'F')                 AS tipoPessoa,
-       IF(C.fjflag = 1, id_sname, '')             AS rg,
-       CAST(IF(C.add1 LIKE CONCAT('%', C.number1), C.add1, CONCAT(C.add1, ' ', C.number1)) AS CHAR)                                     AS endereco,
-       nei1                                       AS bairro,
-       city1                                      AS cidade,
-       state1                                     AS estado,
-       TRIM(MID(ddd, 1, 5)) * 1                   AS ddd,
-       TRIM(MID(tel, 1, 10)) * 1                  AS telefone,
-       IF(celular = 0, '', CAST(celular AS CHAR)) AS celular,
-       IF(C.city1 = 'TIMON', 'Timon', R.rota)     AS rota
+SELECT C.no                                                                                         AS custno,
+       C.name                                                                                       AS nome,
+       C.cpf_cgc                                                                                    AS cpfCnpj,
+       IF(C.fjflag = 8, 'J', 'F')                                                                   AS tipoPessoa,
+       IF(C.fjflag = 1, id_sname, '')                                                               AS rg,
+       CAST(IF(C.add1 LIKE CONCAT('%', C.number1), C.add1, CONCAT(C.add1, ' ', C.number1)) AS CHAR) AS endereco,
+       nei1                                                                                         AS bairro,
+       city1                                                                                        AS cidade,
+       state1                                                                                       AS estado,
+       TRIM(MID(ddd, 1, 5)) * 1                                                                     AS ddd,
+       TRIM(MID(tel, 1, 10)) * 1                                                                    AS telefone,
+       IF(celular = 0, '', CAST(celular AS CHAR))                                                   AS celular,
+       IF(C.city1 = 'TIMON', 'Timon', R.rota)                                                       AS rota
 FROM
   sqldados.custp                AS C
     LEFT JOIN sqldados.rotasAdd AS R
