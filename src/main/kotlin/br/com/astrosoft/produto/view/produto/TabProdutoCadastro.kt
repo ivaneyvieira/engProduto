@@ -158,6 +158,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
     columnGrid(ProdutoCadastro::pesoBruto, header = "P.Bruto")
     columnGrid(ProdutoCadastro::uGar, header = "U.Gar")
     columnGrid(ProdutoCadastro::tGar, header = "T.Gar")
+    columnGrid(ProdutoCadastro::validadeDesc, header = "Val Desc")
     columnGrid(ProdutoCadastro::emb, header = "Emb")
     columnGrid(ProdutoCadastro::foraLinha, header = "F.Linha")
     columnGrid(ProdutoCadastro::saldo, header = "Saldo", width = "80px").right()

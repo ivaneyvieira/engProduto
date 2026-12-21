@@ -55,38 +55,42 @@ CREATE TEMPORARY TABLE T_PRD
 (
   INDEX (ctLoja)
 )
-SELECT PD.no                                    AS prdno,
-       TRIM(PD.no) * 1                          AS codigo,
-       TRIM(MID(PD.name, 1, 37))                AS descricao,
-       TRIM(MID(PD.name, 37, 3))                AS unidade,
-       IFNULL(R.form_label, '')                 AS rotulo,
-       TRIM(PD.free_fld1)                       AS convEnt,
-       PD.taxno                                 AS tributacao,
-       V.no                                     AS forn,
-       V.sname                                  AS abrev,
-       IFNULL(S.ncm, '')                        AS ncm,
-       S.cstPis                                 AS cst,
-       PD.typeno                                AS tipo,
-       PD.clno                                  AS clno,
-       PD.mfno_ref                              AS refForn,
-       PD.weight_g                              AS pesoBruto,
+SELECT PD.no                                                       AS prdno,
+       TRIM(PD.no) * 1                                             AS codigo,
+       TRIM(MID(PD.name, 1, 37))                                   AS descricao,
+       TRIM(MID(PD.name, 37, 3))                                   AS unidade,
+       IFNULL(R.form_label, '')                                    AS rotulo,
+       TRIM(PD.free_fld1)                                          AS convEnt,
+       PD.taxno                                                    AS tributacao,
+       V.no                                                        AS forn,
+       V.sname                                                     AS abrev,
+       IFNULL(S.ncm, '')                                           AS ncm,
+       S.cstPis                                                    AS cst,
+       PD.typeno                                                   AS tipo,
+       PD.clno                                                     AS clno,
+       PD.mfno_ref                                                 AS refForn,
+       PD.weight_g                                                 AS pesoBruto,
        CASE PD.tipoGarantia
          WHEN 0 THEN 'Dia'
          WHEN 1 THEN 'Semana'
          WHEN 2 THEN 'Mês'
          WHEN 3 THEN 'Ano'
                 ELSE ''
-       END                                      AS uGar,
-       PD.garantia                              AS tGar,
-       PD.qttyPackClosed / 1000                 AS emb,
-       IF((PD.dereg & POW(2, 2)) = 0, 'N', 'S') AS foraLinha,
-       SUM(STK.qttyTotal)                       AS saldo,
-       IFNULL(ST.ctLoja, 0)                     AS ctLoja,
-       IFNULL(ST.lojas, '')                     AS lojas
+       END                                                         AS uGar,
+       PD.garantia                                                 AS tGar,
+       PD.qttyPackClosed / 1000                                    AS emb,
+       IF((PD.dereg & POW(2, 2)) = 0, 'N', 'S')                    AS foraLinha,
+       SUM(STK.qttyTotal)                                          AS saldo,
+       IFNULL(ST.ctLoja, 0)                                        AS ctLoja,
+       IFNULL(ST.lojas, '')                                        AS lojas,
+       @VAL := SUBSTRING_INDEX(MID(PN.name, 61, 100), ':', -1) * 1 AS val1,
+       IF(@VAL = 0 OR PN.name NOT LIKE '%VAL%:%', NULL, @VAL)      AS validadeDesc
 FROM
   T_PRD_FILTER                 AS PF
     LEFT JOIN sqldados.prd     AS PD
               ON PF.prdno = PD.no
+    LEFT JOIN sqldados.prdnam  AS PN
+              ON PN.prdno = PD.no
     LEFT JOIN sqldados.prdalq  AS R
               ON R.prdno = PD.no
     LEFT JOIN sqldados.vend    AS V
@@ -121,7 +125,8 @@ SELECT prdno,
        foraLinha,
        saldo,
        ctLoja,
-       lojas
+       lojas,
+       validadeDesc
 FROM T_PRD
 WHERE (:pesquisa = '' OR codigo LIKE @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR unidade LIKE @PESQUISA_LIKE OR
        abrev LIKE @PESQUISA_LIKE OR ncm LIKE @PESQUISA)

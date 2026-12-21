@@ -25,6 +25,7 @@ class ProdutoCadastro {
   var saldo: Int? = null
   var ctLoja: Int? = null
   var lojas: String? = null
+  var validadeDesc: String? = null
   
   val configSt
     get() = if (ctLoja == 0) "N" else "S"
