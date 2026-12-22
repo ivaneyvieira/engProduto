@@ -137,3 +137,4 @@ FROM
               ON P.prdno = N.prdno
 WHERE (:pesquisa = '' OR codigo LIKE @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR unidade LIKE @PESQUISA_LIKE OR
        abrev LIKE @PESQUISA_LIKE OR ncm LIKE @PESQUISA)
+
