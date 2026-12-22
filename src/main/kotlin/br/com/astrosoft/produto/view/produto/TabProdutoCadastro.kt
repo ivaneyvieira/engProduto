@@ -33,6 +33,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
   private lateinit var edtCl: IntegerField
   private lateinit var cmbCartacer: Select<ECaracter>
   private lateinit var cmbLetraDup: Select<ELetraDup>
+  private lateinit var cmbValidade: Select<EValidade>
   
   override fun HorizontalLayout.toolBarConfig() {
     verticalLayout {
@@ -121,6 +122,18 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         
+        cmbValidade = select("Validade") {
+          this.width = "100px"
+          this.setItems(EValidade.entries)
+          this.setItemLabelGenerator { item ->
+            item.descricao
+          }
+          this.value = EValidade.Todas
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
+        
         button("Mudar") {
           onClick {
             val itens = itensSelecionados()
@@ -175,6 +188,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
       clno = edtCl.value ?: 0,
       caracter = cmbCartacer.value ?: ECaracter.TODOS,
       letraDup = cmbLetraDup.value ?: ELetraDup.TODOS,
+      validade = cmbValidade.value ?: EValidade.Todas
     )
   }
   

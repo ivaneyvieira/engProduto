@@ -27,6 +27,14 @@ class ProdutoCadastro {
   var lojas: String? = null
   var validadeDesc: String? = null
   
+  val validadeOk: Boolean
+    get() {
+      val valUnidade = uGar == "Mês"
+      val tGarantia = tGar?.toIntOrNull() ?: 0
+      val valDesc = validadeDesc?.toIntOrNull() ?: 0
+      return valUnidade && tGarantia == valDesc && tGarantia > 0
+    }
+  
   val configSt
     get() = if (ctLoja == 0) "N" else "S"
   
@@ -56,4 +64,5 @@ data class FiltroProdutoCadastro(
     val rotulo: String,
     val caracter: ECaracter,
     val letraDup: ELetraDup,
+    val validade: EValidade,
 )

@@ -99,6 +99,12 @@ enum class ELetraDup(val value: String, val descricao: String) {
   TODOS("T", "Todos"),
 }
 
+enum class EValidade(val descricao: String){
+  Valida("Válida"),
+  Invalida("Inválida"),
+  Todas("Todas")
+}
+
 enum class EEstoque(val valueEEstoque: String, val descricao: String) {
   MENOR("<", "<"),
   MAIOR(">", ">"),

@@ -1,5 +1,7 @@
 USE sqldados;
 
+SET SQL_MODE = '';
+
 DO @PESQUISA := :pesquisa;
 DO @PESQUISA_LIKE := CONCAT(@PESQUISA, '%');
 

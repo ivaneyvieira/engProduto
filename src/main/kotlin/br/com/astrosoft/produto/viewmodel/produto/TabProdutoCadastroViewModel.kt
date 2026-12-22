@@ -2,10 +2,7 @@ package br.com.astrosoft.produto.viewmodel.produto
 
 import br.com.astrosoft.framework.viewmodel.ITabView
 import br.com.astrosoft.framework.viewmodel.fail
-import br.com.astrosoft.produto.model.beans.FiltroProdutoCadastro
-import br.com.astrosoft.produto.model.beans.Loja
-import br.com.astrosoft.produto.model.beans.ProdutoCadastro
-import br.com.astrosoft.produto.model.beans.Rotulo
+import br.com.astrosoft.produto.model.beans.*
 
 class TabProdutoCadastroViewModel(val viewModel: ProdutoViewModel) {
   fun findLoja(storeno: Int): Loja? {
@@ -19,9 +16,15 @@ class TabProdutoCadastroViewModel(val viewModel: ProdutoViewModel) {
   
   fun updateView() = viewModel.exec { //subView.execThread {
     val filtro = subView.filtro()
-    val produtos = ProdutoCadastro.find(filtro)
+    val produtos = ProdutoCadastro.find(filtro).filter {
+      when (filtro.validade) {
+        EValidade.Todas    -> true
+        EValidade.Valida   -> it.validadeOk
+        EValidade.Invalida -> it.validadeOk.not()
+      }
+    }
     
-    subView.updateProdutos(produtos) // }
+    subView.updateProdutos(produtos)
   }
   
   fun configProdutosSelecionados() = viewModel.exec {
