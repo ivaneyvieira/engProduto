@@ -3931,6 +3931,40 @@ class QuerySaci : QueryDB(database) {
     }
   }
   
+  fun modificaValidadeCadastro(produto: ProdutoCadastro, infoModifica: InfoModifica) {
+    val sql = """
+      UPDATE sqldados.prd AS P
+      SET P.tipoGarantia  = ${infoModifica.tipo?.num},
+          P.garantia      = ${infoModifica.validade}
+      WHERE no = '${produto.prdno}'
+    """.trimIndent()
+    if (infoModifica.tipo != null) {
+      script(sql)
+    }
+  }
+  
+  fun modificaValidadeDescricao(produto: ProdutoCadastro, infoModifica: InfoModifica) {
+    val tempo = when (infoModifica.tipo) {
+      ETipoValidade.DIA -> "D"
+      ETipoValidade.SEMANA -> "S"
+      ETipoValidade.MES -> "M"
+      ETipoValidade.ANO -> "A"
+      else -> ""
+    }
+    val validade = infoModifica.validade
+    val novaValidade = if (validade == 0) ""
+    else "VALIDADE: ${infoModifica.validade}${tempo}"
+    val sql = """
+      UPDATE sqldados.prdnam AS P
+      SET P.name = CONCAT(RPAD('${produto.descricaoCompleta1}', 60, ' '),
+                          RPAD('${novaValidade}', 60, ' '))
+      WHERE prdno = '${produto.prdno}'
+    """.trimIndent()
+    if (infoModifica.tipo != null) {
+      script(sql)
+    }
+  }
+  
   companion object {
     private val db = DB("saci")
     

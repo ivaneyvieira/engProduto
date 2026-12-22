@@ -26,6 +26,8 @@ class ProdutoCadastro {
   var ctLoja: Int? = null
   var lojas: String? = null
   var validadeDesc: String? = null
+  var descricaoCompleta1: String? = null
+  var descricaoCompleta2: String? = null
   
   val validadeOk: Boolean
     get() {
@@ -46,6 +48,24 @@ class ProdutoCadastro {
   
   fun updateCadastro() {
     saci.updateProdutoCadastro(this)
+  }
+  
+  fun modifica(infoModifica: InfoModifica): Int {
+    when (infoModifica.registro) {
+      ERegistroValidade.CADASTRO  -> {
+        return if (uGar != "Mês" || infoModifica.tipo != ETipoValidade.ANO || (infoModifica.validade == 999)) {
+          saci.modificaValidadeCadastro(this, infoModifica)
+          1
+        } else 0
+      }
+      
+      ERegistroValidade.DESCRICAO -> {
+        saci.modificaValidadeDescricao(this, infoModifica)
+        return 1
+      }
+      
+      else -> return 0
+    }
   }
   
   companion object {

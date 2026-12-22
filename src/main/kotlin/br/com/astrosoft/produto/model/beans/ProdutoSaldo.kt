@@ -99,7 +99,7 @@ enum class ELetraDup(val value: String, val descricao: String) {
   TODOS("T", "Todos"),
 }
 
-enum class EValidade(val descricao: String){
+enum class EValidade(val descricao: String) {
   Valida("Válida"),
   Invalida("Inválida"),
   Todas("Todas")
@@ -140,3 +140,20 @@ enum class ETipoGrade(val descricao: String) {
   I("Inativa"),
   T("Todas")
 }
+
+enum class ETipoValidade(val num: Int, val descricao: String) {
+  DIA(0, "Dia"),
+  SEMANA(1, "Semana"),
+  MES(2, "Mês"),
+  ANO(3, "Ano"),
+  TODOS(4, "Todos");
+}
+
+enum class ERegistroValidade(val descricao: String) {
+  CADASTRO("No Cadastro"),
+  DESCRICAO("Na Descrição")
+}
+
+data class InfoModifica(
+    val tipo: ETipoValidade?, val validade: Int, val registro: ERegistroValidade?,
+)

@@ -106,7 +106,7 @@ FROM
 WHERE (R.form_label LIKE CONCAT(:rotulo, '%') OR :rotulo = '')
 GROUP BY PF.prdno;
 
-SELECT prdno,
+SELECT P.prdno,
        codigo,
        descricao,
        unidade,
@@ -128,7 +128,12 @@ SELECT prdno,
        saldo,
        ctLoja,
        lojas,
-       validadeDesc
-FROM T_PRD
+       validadeDesc,
+       TRIM(MID(N.name, 1, 60))  AS descricaoCompleta1,
+       TRIM(MID(N.name, 61, 60)) AS descricaoCompleta2
+FROM
+  T_PRD                       AS P
+    LEFT JOIN sqldados.prdnam AS N
+              ON P.prdno = N.prdno
 WHERE (:pesquisa = '' OR codigo LIKE @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR unidade LIKE @PESQUISA_LIKE OR
        abrev LIKE @PESQUISA_LIKE OR ncm LIKE @PESQUISA)

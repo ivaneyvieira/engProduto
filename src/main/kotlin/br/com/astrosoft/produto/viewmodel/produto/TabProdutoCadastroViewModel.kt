@@ -62,6 +62,17 @@ class TabProdutoCadastroViewModel(val viewModel: ProdutoViewModel) {
     return Rotulo.findAll().mapNotNull { it.rotulo }
   }
   
+  fun modificaValidade() {
+    val seleciona = subView.produtosSelecionados()
+    if (seleciona.isEmpty()) fail("Nenhum item selecionado")
+    else {
+      seleciona.forEach {
+        it.modifica(subView.infoModifica())
+      }
+      updateView()
+    }
+  }
+  
   val subView
     get() = viewModel.view.tabProdutoCadastro
 }
@@ -70,4 +81,5 @@ interface ITabProdutoCadastro : ITabView {
   fun filtro(): FiltroProdutoCadastro
   fun updateProdutos(produtos: List<ProdutoCadastro>)
   fun produtosSelecionados(): List<ProdutoCadastro>
+  fun infoModifica(): InfoModifica
 }

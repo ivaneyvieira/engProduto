@@ -4,6 +4,7 @@ import br.com.astrosoft.framework.view.config.AppConfig
 import br.com.astrosoft.framework.view.vaadin.TabPanelGrid
 import br.com.astrosoft.framework.view.vaadin.center
 import br.com.astrosoft.framework.view.vaadin.helper.*
+import br.com.astrosoft.framework.view.vaadin.helper.DialogHelper.showQuestion
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaCadastro
 import br.com.astrosoft.produto.viewmodel.produto.ITabProdutoCadastro
@@ -17,6 +18,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout
 import com.vaadin.flow.component.select.Select
 import com.vaadin.flow.component.textfield.IntegerField
 import com.vaadin.flow.component.textfield.TextField
+import com.vaadin.flow.component.textfield.TextFieldVariant
 import com.vaadin.flow.data.value.ValueChangeMode
 import org.vaadin.stefan.LazyDownloadButton
 import java.io.ByteArrayInputStream
@@ -35,11 +37,16 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
   private lateinit var cmbLetraDup: Select<ELetraDup>
   private lateinit var cmbValidade: Select<EValidade>
   
+  private lateinit var cmbTipoValidade: Select<ETipoValidade>
+  private lateinit var cmbRegistroValidade: Select<ERegistroValidade>
+  private lateinit var edtValidade: IntegerField
+  
   override fun HorizontalLayout.toolBarConfig() {
     verticalLayout {
       this.isSpacing = false
       this.isPadding = false
       this.isMargin = false
+      
       horizontalLayout {
         this.isPadding = false
         this.isMargin = false
@@ -98,6 +105,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
       }
+      
       horizontalLayout {
         cmbCartacer = select("Caracter") {
           this.width = "100px"
@@ -149,6 +157,34 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
         
         downloadExcel(PlanilhaCadastro())
       }
+      
+      horizontalLayout {
+        cmbTipoValidade = select("Tipo") {
+          this.setItems(ETipoValidade.entries)
+          this.value = ETipoValidade.MES
+          this.setItemLabelGenerator {
+            it.descricao
+          }
+        }
+        cmbRegistroValidade = select("Salva") {
+          this.setItems(ERegistroValidade.entries)
+          this.value = ERegistroValidade.CADASTRO
+          this.setItemLabelGenerator {
+            it.descricao
+          }
+        }
+        edtValidade = integerField("Validade") {
+          this.addThemeVariants(TextFieldVariant.LUMO_ALIGN_RIGHT)
+        }
+        button("Modifica validade") {
+          icon = VaadinIcon.PLUS_CIRCLE.create()
+          onClick {
+            showQuestion("Confirma o processamento?") {
+              viewModel.modificaValidade()
+            }
+          }
+        }
+      }
     }
   }
   
@@ -198,6 +234,14 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
   
   override fun produtosSelecionados(): List<ProdutoCadastro> {
     return itensSelecionados()
+  }
+  
+  override fun infoModifica(): InfoModifica {
+    return InfoModifica(
+      tipo = cmbTipoValidade.value,
+      validade = edtValidade.value ?: 0,
+      registro = cmbRegistroValidade.value
+    )
   }
   
   override fun isAuthorized(): Boolean {
