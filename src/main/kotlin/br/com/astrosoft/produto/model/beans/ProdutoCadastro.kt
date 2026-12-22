@@ -29,10 +29,10 @@ class ProdutoCadastro {
   
   val validadeOk: Boolean
     get() {
-      val valUnidade = uGar == "Mês"
-      val tGarantia = tGar?.toIntOrNull() ?: 0
-      val valDesc = validadeDesc?.toIntOrNull() ?: 0
-      return valUnidade && tGarantia == valDesc && tGarantia > 0
+      val unidade = uGar ?: ""
+      val tgarNum = tGar?.toIntOrNull() ?: 0
+      val valDescNum = validadeDesc?.toIntOrNull() ?: 0
+      return (unidade == "Mês" && tgarNum == valDescNum && tgarNum > 0) || (unidade == "Ano" && tgarNum == 999 && valDescNum == 0)
     }
   
   val configSt
