@@ -2170,6 +2170,7 @@ class QuerySaci : QueryDB(database) {
     val sql = "/sqlSaci/produtoCadastro.sql"
     return query(sql, ProdutoCadastro::class) {
       addOptionalParameter("pesquisa", filtro.pesquisa)
+      addOptionalParameter("codigo", filtro.codigo)
       addOptionalParameter("vendno", filtro.vendno)
       addOptionalParameter("taxno", filtro.taxno)
       addOptionalParameter("typeno", filtro.typeno)
@@ -2177,6 +2178,7 @@ class QuerySaci : QueryDB(database) {
       addOptionalParameter("rotulo", filtro.rotulo)
       addOptionalParameter("caracter", filtro.caracter.value)
       addOptionalParameter("letraDup", filtro.letraDup.value)
+      addOptionalParameter("consumo", filtro.consumo.value)
     }
   }
   

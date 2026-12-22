@@ -77,6 +77,7 @@ class ProdutoCadastro {
 
 data class FiltroProdutoCadastro(
     val pesquisa: String,
+    val codigo: String,
     val vendno: Int,
     val taxno: String,
     val typeno: Int,
@@ -85,4 +86,5 @@ data class FiltroProdutoCadastro(
     val caracter: ECaracter,
     val letraDup: ELetraDup,
     val validade: EValidade,
+    val consumo: EConsumo = EConsumo.TODOS,
 )

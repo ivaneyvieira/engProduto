@@ -16,6 +16,7 @@ FROM sqldados.prd AS P
 WHERE (:vendno = 0 OR P.mfno = :vendno)
   AND (:taxno = '' OR P.taxno = :taxno)
   AND (:typeno = 0 OR P.typeno = :typeno)
+  AND (:codigo = '' OR P.no = LPAD(:codigo, 16, ' '))
   AND (:clno = 0 OR P.clno = :clno OR P.groupno = :clno OR P.deptno = :clno)
   AND (:caracter = 'T' OR (:caracter = 'S' AND P.name NOT REGEXP '^[A-Z0-9]') OR
        (:caracter = 'N' AND P.name REGEXP '^[A-Z0-9]'))
@@ -23,6 +24,8 @@ WHERE (:vendno = 0 OR P.mfno = :vendno)
                                                'AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|QQ|RR|SS|TT|UU|VV|WW|XX|YY|ZZ') OR
        (:letraDup = 'N' AND SUBSTRING_INDEX(P.name, ' ', 1) NOT REGEXP
                             'AA|BB|CC|DD|EE|FF|GG|HH|II|JJ|KK|LL|MM|NN|OO|PP|QQ|RR|SS|TT|UU|VV|WW|XX|YY|ZZ'))
+  AND (:consumo = 'T' OR (:consumo = 'S' AND (TRIM(P.no) LIKE '9%' AND LENGTH(TRIM(P.no)) = 6) OR
+                          (:consumo = 'N' AND (TRIM(P.no) NOT LIKE '9%' OR LENGTH(TRIM(P.no)) != 6))))
 GROUP BY P.no;
 
 DROP TEMPORARY TABLE IF EXISTS T_PRD_ST;
@@ -136,5 +139,5 @@ FROM
     LEFT JOIN sqldados.prdnam AS N
               ON P.prdno = N.prdno
 WHERE (:pesquisa = '' OR codigo LIKE @PESQUISA OR descricao LIKE @PESQUISA_LIKE OR unidade LIKE @PESQUISA_LIKE OR
-       abrev LIKE @PESQUISA_LIKE OR ncm LIKE @PESQUISA)
+       abrev LIKE @PESQUISA_LIKE OR ncm LIKE @PESQUISA OR uGar LIKE @PESQUISA)
 

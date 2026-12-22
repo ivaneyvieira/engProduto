@@ -28,6 +28,7 @@ import java.time.format.DateTimeFormatter
 class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
     TabPanelGrid<ProdutoCadastro>(ProdutoCadastro::class), ITabProdutoCadastro {
   private lateinit var edtPesquisa: TextField
+  private lateinit var edtProduto: TextField
   private lateinit var edtFornecedor: IntegerField
   private lateinit var edtTributo: TextField
   private lateinit var edtRotulo: TextField
@@ -36,6 +37,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
   private lateinit var cmbCartacer: Select<ECaracter>
   private lateinit var cmbLetraDup: Select<ELetraDup>
   private lateinit var cmbValidade: Select<EValidade>
+  private lateinit var cmbConsumo: Select<EConsumo>
   
   private lateinit var cmbTipoValidade: Select<ETipoValidade>
   private lateinit var cmbRegistroValidade: Select<ERegistroValidade>
@@ -51,7 +53,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
         this.isPadding = false
         this.isMargin = false
         edtPesquisa = textField("Pesquisa") {
-          this.width = "300px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -59,8 +61,19 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
             viewModel.updateView()
           }
         }
+        
+        edtProduto = textField("Produto") {
+          this.width = "5rem"
+          this.isClearButtonVisible = true
+          valueChangeMode = ValueChangeMode.LAZY
+          this.valueChangeTimeout = 1500
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
+        
         edtFornecedor = integerField("Fornecedor") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -69,7 +82,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         edtTributo = textField("Tributo") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -78,7 +91,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         edtRotulo = textField("Rotulo") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -87,7 +100,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         edtTipo = integerField("Tipo") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -96,7 +109,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         edtCl = integerField("C Lucro") {
-          this.width = "100px"
+          this.width = "6rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -108,7 +121,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
       
       horizontalLayout {
         cmbCartacer = select("Caracter") {
-          this.width = "100px"
+          this.width = "6rem"
           this.setItems(ECaracter.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
@@ -118,25 +131,25 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
             viewModel.updateView()
           }
         }
-        cmbLetraDup = select("Letra Dup") {
-          this.width = "100px"
-          this.setItems(ELetraDup.entries)
+        cmbConsumo = select("Consumo") {
+          this.width = "6rem"
+          this.setItems(EConsumo.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
           }
-          this.value = ELetraDup.TODOS
+          this.value = EConsumo.TODOS
           addValueChangeListener {
             viewModel.updateView()
           }
         }
         
-        cmbValidade = select("Validade") {
-          this.width = "100px"
-          this.setItems(EValidade.entries)
+        cmbLetraDup = select("Letra Dup") {
+          this.width = "6rem"
+          this.setItems(ELetraDup.entries)
           this.setItemLabelGenerator { item ->
             item.descricao
           }
-          this.value = EValidade.Todas
+          this.value = ELetraDup.TODOS
           addValueChangeListener {
             viewModel.updateView()
           }
@@ -159,7 +172,20 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
       }
       
       horizontalLayout {
+        cmbValidade = select("Validade") {
+          this.width = "6rem"
+          this.setItems(EValidade.entries)
+          this.setItemLabelGenerator { item ->
+            item.descricao
+          }
+          this.value = EValidade.Todas
+          addValueChangeListener {
+            viewModel.updateView()
+          }
+        }
+        
         cmbTipoValidade = select("Tipo") {
+          this.width = "6rem"
           this.setItems(ETipoValidade.entries)
           this.value = ETipoValidade.MES
           this.setItemLabelGenerator {
@@ -167,6 +193,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         cmbRegistroValidade = select("Salva") {
+          this.width = "8rem"
           this.setItems(ERegistroValidade.entries)
           this.value = ERegistroValidade.CADASTRO
           this.setItemLabelGenerator {
@@ -174,9 +201,10 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
           }
         }
         edtValidade = integerField("Validade") {
+          this.width = "5rem"
           this.addThemeVariants(TextFieldVariant.LUMO_ALIGN_RIGHT)
         }
-        button("Modifica validade") {
+        button("Modifica") {
           icon = VaadinIcon.PLUS_CIRCLE.create()
           onClick {
             showQuestion("Confirma o processamento?") {
@@ -217,6 +245,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
   override fun filtro(): FiltroProdutoCadastro {
     return FiltroProdutoCadastro(
       pesquisa = edtPesquisa.value ?: "",
+      codigo = edtProduto.value ?: "",
       vendno = edtFornecedor.value ?: 0,
       taxno = edtTributo.value ?: "",
       rotulo = edtRotulo.value ?: "",
@@ -224,7 +253,8 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
       clno = edtCl.value ?: 0,
       caracter = cmbCartacer.value ?: ECaracter.TODOS,
       letraDup = cmbLetraDup.value ?: ELetraDup.TODOS,
-      validade = cmbValidade.value ?: EValidade.Todas
+      validade = cmbValidade.value ?: EValidade.Todas,
+      consumo = cmbConsumo.value ?: EConsumo.TODOS,
     )
   }
   
