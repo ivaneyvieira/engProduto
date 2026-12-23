@@ -53,7 +53,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
         this.isPadding = false
         this.isMargin = false
         edtPesquisa = textField("Pesquisa") {
-          this.width = "6rem"
+          this.width = "7rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -63,7 +63,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
         }
         
         edtProduto = textField("Produto") {
-          this.width = "5rem"
+          this.width = "7rem"
           this.isClearButtonVisible = true
           valueChangeMode = ValueChangeMode.LAZY
           this.valueChangeTimeout = 1500
@@ -169,9 +169,7 @@ class TabProdutoCadastro(val viewModel: TabProdutoCadastroViewModel) :
         }
         
         downloadExcel(PlanilhaCadastro())
-      }
-      
-      horizontalLayout {
+        
         cmbValidade = select("Validade") {
           this.width = "6rem"
           this.setItems(EValidade.entries)
