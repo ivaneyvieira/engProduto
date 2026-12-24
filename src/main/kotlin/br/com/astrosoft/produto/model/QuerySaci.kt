@@ -2434,6 +2434,11 @@ class QuerySaci : QueryDB(database) {
       addOptionalParameter("outras", prp.outras)
       
       addOptionalParameter("pisCofins", prp.pisCofins)
+      
+      addOptionalParameter("ibsCredito", prp.ibsCredito)
+      addOptionalParameter("cbsCredito", prp.cbsCredito)
+      addOptionalParameter("ibsDebito", prp.ibsDebito)
+      addOptionalParameter("cbsDebito", prp.cbsDebito)
     }
   }
   
@@ -2444,92 +2449,112 @@ class QuerySaci : QueryDB(database) {
         
         val mvap = bean.mvap
         if (mvap != null) {
-          pre.mvap = mvap.toDouble()
+          pre.mvap = mvap
         }
         
         val creditoICMS = bean.creditoICMS
         if (creditoICMS != null) {
-          pre.creditoICMS = creditoICMS.toDouble()
+          pre.creditoICMS = creditoICMS
         }
         
         val pcfabrica = bean.pcfabrica
         if (pcfabrica != null) {
-          pre.pcfabrica = pcfabrica.toDouble()
+          pre.pcfabrica = pcfabrica
         }
         
         val ipi = bean.ipi
         if (ipi != null) {
-          pre.ipi = ipi.toDouble()
+          pre.ipi = ipi
         }
         
         val embalagem = bean.embalagem
         if (embalagem != null) {
-          pre.embalagem = embalagem.toDouble()
+          pre.embalagem = embalagem
         }
         
         val retido = bean.retido
         if (retido != null) {
-          pre.retido = retido.toDouble()
+          pre.retido = retido
         }
         
         val icmsp = bean.icmsp
         if (icmsp != null) {
-          pre.icmsp = icmsp.toDouble()
+          pre.icmsp = icmsp
         }
         
         val frete = bean.frete
         if (frete != null) {
-          pre.frete = frete.toDouble()
+          pre.frete = frete
         }
         
         val freteICMS = bean.freteICMS
         if (freteICMS != null) {
-          pre.freteICMS = freteICMS.toDouble()
+          pre.freteICMS = freteICMS
         }
         
         val icms = bean.icms
         if (icms != null) {
-          pre.icms = icms.toDouble()
+          pre.icms = icms
         }
         
         val fcp = bean.fcp
         if (fcp != null) {
-          pre.fcp = fcp.toDouble()
+          pre.fcp = fcp
         }
         
         val pis = bean.pis
         if (pis != null) {
-          pre.pis = pis.toDouble()
+          pre.pis = pis
         }
         
         val ir = bean.ir
         if (ir != null) {
-          pre.ir = ir.toDouble()
+          pre.ir = ir
         }
         
         val contrib = bean.contrib
         if (contrib != null) {
-          pre.contrib = contrib.toDouble()
+          pre.contrib = contrib
         }
         
         val cpmf = bean.cpmf
         if (cpmf != null) {
-          pre.cpmf = cpmf.toDouble()
+          pre.cpmf = cpmf
         }
         
         val fixa = bean.fixa
         if (fixa != null) {
-          pre.fixa = fixa.toDouble()
+          pre.fixa = fixa
         }
         
         val outras = bean.outras
         if (outras != null) {
-          pre.outras = outras.toDouble()
+          pre.outras = outras
         }
         
         val pisCofins = bean.pisCofins
         if (pisCofins != null) {
-          pre.pisCofins = pisCofins.toDouble()
+          pre.pisCofins = pisCofins
+        }
+        
+        val ibsCredito = bean.ibsCredito
+        if(ibsCredito != null){
+          pre.ibsCredito = ibsCredito
+        }
+        
+        val cbsCredito = bean.cbsCredito
+        if(cbsCredito != null){
+          pre.cbsCredito = cbsCredito
+        }
+        
+        val ibsDebito = bean.ibsDebito
+        if(ibsDebito != null){
+          pre.ibsDebito = ibsDebito
+        }
+        
+        val cbsDebito = bean.cbsDebito
+        if(cbsDebito != null){
+          pre.cbsDebito = cbsDebito
         }
         
         pre.save()

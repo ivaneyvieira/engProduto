@@ -18,7 +18,12 @@ SET fob          = ROUND(:pcfabrica * 10000),
     refpdel2     = ROUND(:fixa * 100),
     refpdel3     = ROUND(:outras * 100),
 
-    auxLong4     = ROUND(:pisCofins * 100)
+    auxLong4     = ROUND(:pisCofins * 100),
+
+    l2           = ROUND(:ibsCredito * 100),
+    l3           = ROUND(:cbsCredito * 100),
+    l5           = ROUND(:ibsDebito * 100),
+    l6           = ROUND(:cbsDebito * 100)
 WHERE prdno = :prdno
   AND storeno = :loja;
 

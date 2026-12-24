@@ -71,7 +71,7 @@ class DialogCalculadora(val viewModel: TabCalculadoraViewModel, val loja: Int = 
               this.max = 0.00
             }
             edtNumero("IBS", BeanForm::ibsCredito) {
-              this.min = 0.00
+              this.max = 0.00
             }
             edtNumero("CBS", BeanForm::cbsCredito) {
               this.max = 0.00
