@@ -159,7 +159,11 @@ SELECT P.storeno                                                                
        nfIrst                                                                                                  AS nfIrst,
        nfIcms                                                                                                  AS nfIcms,
        freteCalc                                                                                               AS nfFrete,
-       IFNULL(STK.estoque, 0)                                                                                  AS estoque
+       IFNULL(STK.estoque, 0)                                                                                  AS estoque,
+       P.l2 / 100                                                                                              AS ibsCredito,
+       P.l3 / 100                                                                                              AS cbsCredito,
+       P.l5 / 100                                                                                              AS ibsDebito,
+       P.l6 / 100                                                                                              AS cbsDebito
 FROM
   sqldados.prp                  AS P
     INNER JOIN T_PRD

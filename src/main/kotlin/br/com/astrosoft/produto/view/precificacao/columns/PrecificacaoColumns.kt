@@ -148,6 +148,22 @@ object PrecificacaoColumns {
     this.setHeader("Frete")
   }
   
+  fun Grid<Precificacao>.promocaoIbsCredito() = columnGrid(Precificacao::ibsCredito) {
+    this.setHeader("IBS")
+  }
+  
+  fun Grid<Precificacao>.promocaoCbsCredito() = columnGrid(Precificacao::cbsCredito) {
+    this.setHeader("CBS")
+  }
+  
+  fun Grid<Precificacao>.promocaoIbsDebito() = columnGrid(Precificacao::ibsDebito) {
+    this.setHeader("IBS")
+  }
+
+  fun Grid<Precificacao>.promocaoCbsDebito() = columnGrid(Precificacao::cbsDebito) {
+    this.setHeader("CBS")
+  }
+
   fun Grid<Precificacao>.promocaoFreteIcms() = columnGrid(Precificacao::freteICMS) {
     this.setHeader("ICMS F")
   }

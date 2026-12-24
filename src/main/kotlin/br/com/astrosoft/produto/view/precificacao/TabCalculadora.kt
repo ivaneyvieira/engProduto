@@ -8,6 +8,8 @@ import br.com.astrosoft.framework.view.vaadin.helper.shiftSelect
 import br.com.astrosoft.produto.model.beans.*
 import br.com.astrosoft.produto.model.planilha.PlanilhaPrecificacao
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoCS
+import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoCbsCredito
+import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoCbsDebito
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoClno
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoCodigo
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoContabil
@@ -18,6 +20,8 @@ import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.pr
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoFCP
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoFrete
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIR
+import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIbsCredito
+import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIbsDebito
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIcms
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIcmsEnt
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoIcmsSai
@@ -187,6 +191,8 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     promocaoRetido()
     promocaoIcms()
     promocaoFrete()
+    promocaoIbsCredito()
+    promocaoCbsCredito()
     promocaoContabil()
     promocaoIcmsSai()
     promocaoFCP()
@@ -197,6 +203,8 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     promocaoDesp()
     promocaoOut()
     promocaoLucro()
+    promocaoIbsDebito()
+    promocaoCbsDebito()
     promocaoPSug()
     promocaoPRef()
     promocaoPDif()

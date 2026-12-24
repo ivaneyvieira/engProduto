@@ -49,6 +49,10 @@ class Precificacao {
   var nfIcms: Double? = null
   var nfFrete: Double? = null
   var estoque: Int? = null
+  var ibsCredito: Double? = null
+  var cbsCredito: Double? = null
+  var ibsDebito: Double? = null
+  var cbsDebito: Double? = null
   
   val impostoList = impostos?.split("\\") ?: emptyList()
   
