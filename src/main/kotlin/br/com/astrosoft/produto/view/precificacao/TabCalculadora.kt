@@ -72,6 +72,7 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
   
   override fun HorizontalLayout.toolBarConfig() {
     edtQuery = textField("Pesquisa") {
+      this.width = "11rem"
       this.valueChangeMode = ValueChangeMode.LAZY
       addValueChangeListener {
         viewModel.updateView()
@@ -79,6 +80,7 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     }
     
     edtCodigo = integerField("Código") {
+      this.width = "5rem"
       this.valueChangeMode = ValueChangeMode.LAZY
       addValueChangeListener {
         viewModel.updateView()
@@ -87,23 +89,23 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     
     edtListVend = textField("Fornecedores") {
       this.valueChangeMode = ValueChangeMode.LAZY
-      this.width = "250px"
+      this.width = "9rem"
       addValueChangeListener {
         viewModel.updateView()
       }
     }
     
     edtTributacao = textField("Tributação") {
+      this.width = "5rem"
       this.valueChangeMode = ValueChangeMode.LAZY
-      this.width = "80px"
       addValueChangeListener {
         viewModel.updateView()
       }
     }
     
     edtMVA = textField("MVA") {
+      this.width = "5rem"
       this.valueChangeMode = ValueChangeMode.LAZY
-      this.width = "80px"
       this.addThemeVariants(TextFieldVariant.LUMO_ALIGN_RIGHT)
       addValueChangeListener {
         viewModel.updateView()
@@ -111,6 +113,7 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     }
     
     edtType = textField("Tipo") {
+      this.width = "5rem"
       this.valueChangeMode = ValueChangeMode.LAZY
       addValueChangeListener {
         viewModel.updateView()
@@ -118,14 +121,16 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     }
     
     edtCl = integerField("Centro de Lucro") {
+      this.width = "7rem"
       this.valueChangeMode = ValueChangeMode.LAZY
       addValueChangeListener {
         viewModel.updateView()
       }
     }
     
-    cmbPontos = select("Caracteres Especiais") {
-      setItems(EMarcaPonto.values().toList())
+    cmbPontos = select("Caracteres") {
+      this.width = "6rem"
+      setItems(EMarcaPonto.entries)
       value = EMarcaPonto.TODOS
       this.setItemLabelGenerator {
         it.descricao
