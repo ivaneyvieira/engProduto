@@ -35,6 +35,7 @@ import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.pr
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoPRef
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoPSug
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoPis
+import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoPisConfins
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoRetido
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoRotulo
 import br.com.astrosoft.produto.view.precificacao.columns.PrecificacaoColumns.promocaoTributacao
@@ -191,6 +192,7 @@ class TabCalculadora(val viewModel: TabCalculadoraViewModel) : TabPanelGrid<Prec
     promocaoRetido()
     promocaoIcms()
     promocaoFrete()
+    promocaoPisConfins()
     promocaoIbsCredito()
     promocaoCbsCredito()
     promocaoContabil()

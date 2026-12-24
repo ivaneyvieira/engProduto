@@ -148,6 +148,10 @@ object PrecificacaoColumns {
     this.setHeader("Frete")
   }
   
+  fun Grid<Precificacao>.promocaoPisConfins() = columnGrid(Precificacao::pisCofins) {
+    this.setHeader("Pis/Cof")
+  }
+  
   fun Grid<Precificacao>.promocaoIbsCredito() = columnGrid(Precificacao::ibsCredito) {
     this.setHeader("IBS")
   }
