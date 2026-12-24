@@ -20,4 +20,8 @@ data class BeanForm(
     var cpmf: Double? = null,
     var fixa: Double? = null,
     var outras: Double? = null,
+    var ibsDebito: Double? = null,
+    var cbsDebito: Double? = null,
+    var ibsCredito: Double? = null,
+    var cbsCredito: Double? = null,
 )

@@ -70,6 +70,12 @@ class DialogCalculadora(val viewModel: TabCalculadoraViewModel, val loja: Int = 
             edtNumero("Pis/Cofins", BeanForm::pisCofins) {
               this.max = 0.00
             }
+            edtNumero("IBS", BeanForm::ibsCredito) {
+              this.min = 0.00
+            }
+            edtNumero("CBS", BeanForm::cbsCredito) {
+              this.max = 0.00
+            }
           }
         }
         if (cardSaida) {
@@ -82,6 +88,8 @@ class DialogCalculadora(val viewModel: TabCalculadoraViewModel, val loja: Int = 
             edtNumero("CPMF", BeanForm::cpmf)
             edtNumero("Desp", BeanForm::fixa)
             edtNumero("Out", BeanForm::outras)
+            edtNumero("IBS", BeanForm::ibsDebito)
+            edtNumero("CBS", BeanForm::cbsDebito)
           }
         }
       }
